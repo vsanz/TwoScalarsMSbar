@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated paper."
+title: "TwoScalarsMSbar"
+authors:
+  - family-names: "Portoles"
+    given-names: "Jorge"
+  - family-names: "Ruiz Femenia"
+    given-names: "Pedro"
+  - family-names: "Sanz"
+    given-names: "Veronica"
+version: "0.1.0"
+date-released: "2026-05-11"
+repository-code: "https://github.com/<owner>/TwoScalarsMSbar"
+license: "MIT"
+

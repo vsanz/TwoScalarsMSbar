@@ -1,0 +1,16 @@
+Boltzmann eta_3 point summary
+===========================
+
+omega_h2_tree: 4.034609e-03
+Y_infinity_tree: 1.470486e-14
+omega_h2_standard: 6.730325e-04
+Y_infinity_standard: 2.452988e-15
+omega_h2_full: 6.058154e-04
+Y_infinity_full: 2.208004e-15
+
+omega_h2_standard / omega_h2_tree: 1.668148e-01
+omega_h2_full / omega_h2_standard: 9.001280e-01
+
+freeze-out x_tree: 3.005989e+01
+freeze-out x_standard: 3.005989e+01
+freeze-out x_full: 3.005989e+01

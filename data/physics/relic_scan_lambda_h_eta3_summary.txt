@@ -1,0 +1,32 @@
+Relic lambda_h eta_3 scan summary
+=================================
+
+Maximum Omega_full/Omega_standard point:
+  eta = 1.56926710e+01
+  eta/eta3 = 1.060000
+  lambda_h = 1.25663706e+01
+  Re_u = 3.79456179e-05
+  Im_u = -3.75974462e-08
+  omega_tree = 3.05671723e-03
+  omega_standard = 3.55064446e-04
+  omega_full = 2.79277860e-03
+  Omega_full/Omega_standard = 7.86555409e+00
+
+Minimum Omega_full/Omega_standard point:
+  eta = 1.52485388e+01
+  eta/eta3 = 1.030000
+  lambda_h = -3.00000000e-01
+  Re_u = -6.60470524e-07
+  Im_u = -3.34039910e-08
+  omega_tree = 3.51422451e-03
+  omega_standard = 5.91509414e-04
+  omega_full = 1.65068057e-04
+  Omega_full/Omega_standard = 2.79062435e-01
+
+Any points with Omega_full > Omega_standard: True
+Any simple-stable points with Omega_full > Omega_standard: True
+
+Convergence status between x_final=1e5 and 1e6 for selected points:
+  eta/eta3=1.000000, lambda_h=1.00000000e-01: rel_change=1.22962357e-01, converged_flag=False
+  eta/eta3=1.030000, lambda_h=-3.00000000e-01: rel_change=2.92192780e-01, converged_flag=False
+  eta/eta3=1.060000, lambda_h=1.25663706e+01: rel_change=1.23319200e-01, converged_flag=False
