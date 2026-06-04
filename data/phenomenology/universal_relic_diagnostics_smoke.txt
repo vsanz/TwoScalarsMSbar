@@ -1,0 +1,106 @@
+Universal relic diagnostics
+==========================
+
+M = 3000 GeV
+mphi = 10 GeV
+mu = 3000 GeV
+sigma_v_tree_input = 2.56996761e-09 GeV^-2
+reference_x = 20
+reference_v = 1/sqrt(x) = 2.23606798e-01
+sqrt(gstar) table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat
+Yeq treatment = constant gstar_s = 90
+
+Sensitivity coefficients from
+  |1 + u G|^2 = 1 + 2 Re(uG) + |uG|^2
+with u = Re_u - i minus_Im_u.
+
+alpha = 0.005
+  G_MSbar(0;E_ref) = 4.81842352e+03 + i 1.65748722e+05
+  2 Re_u ReG coefficient = 9.63684703e+03
+  2 minus_Im_u ImG coefficient = 3.31497445e+05
+  span from Re_u scan range = 9.63684703e-01
+  span from minus_Im_u scan range = 3.31494130e-01
+  |ReG|/|ImG| = 2.90706525e-02
+
+alpha = 0.02
+  G_MSbar(0;E_ref) = 1.93547341e+04 + i 1.83472861e+05
+  2 Re_u ReG coefficient = 3.87094683e+04
+  2 minus_Im_u ImG coefficient = 3.66945721e+05
+  span from Re_u scan range = 3.87094683e+00
+  span from minus_Im_u scan range = 3.66942052e-01
+  |ReG|/|ImG| = 1.05490992e-01
+
+alpha = 0.05
+  G_MSbar(0;E_ref) = 4.82788014e+04 + i 2.23272105e+05
+  2 Re_u ReG coefficient = 9.65576027e+04
+  2 minus_Im_u ImG coefficient = 4.46544210e+05
+  span from Re_u scan range = 9.65576027e+00
+  span from minus_Im_u scan range = 4.46539744e-01
+  |ReG|/|ImG| = 2.16233019e-01
+
+alpha = 0.1
+  G_MSbar(0;E_ref) = 9.23223965e+04 + i 3.02619407e+05
+  2 Re_u ReG coefficient = 1.84644793e+05
+  2 minus_Im_u ImG coefficient = 6.05238815e+05
+  span from Re_u scan range = 1.84644793e+01
+  span from minus_Im_u scan range = 6.05232762e-01
+  |ReG|/|ImG| = 3.05077580e-01
+
+Interpretation guide
+--------------------
+median |ReG|/|ImG| = 1.60862006e-01
+median span(Re_u)/span(minus_Im_u) = 1.60863615e+01
+heuristic classification = ranges
+
+Representative denominator points
+-------------------------------
+alpha=0.02, Re_u=-5.00000000e-05, minus_Im_u=1.00000000e-08
+  G = 1.93547341e+04 + i 1.83472861e+05
+  uG = -9.65901978e-01 + i -9.17383658e+00
+  Re(uG) = -9.65901978e-01
+  Im(uG) = -9.17383658e+00
+  |1 + uG|^2 = 8.41604402e+01
+  1 + 2 Re(uG) = -9.31803956e-01
+  |uG|^2 = 8.50922442e+01
+  reconstructed = 8.41604402e+01
+
+alpha=0.02, Re_u=0.00000000e+00, minus_Im_u=1.00000000e-08
+  G = 1.93547341e+04 + i 1.83472861e+05
+  uG = 1.83472861e-03 + i -1.93547341e-04
+  Re(uG) = 1.83472861e-03
+  Im(uG) = -1.93547341e-04
+  |1 + uG|^2 = 1.00367286e+00
+  1 + 2 Re(uG) = 1.00366946e+00
+  |uG|^2 = 3.40368963e-06
+  reconstructed = 1.00367286e+00
+
+alpha=0.02, Re_u=5.00000000e-05, minus_Im_u=1.00000000e-08
+  G = 1.93547341e+04 + i 1.83472861e+05
+  uG = 9.69571435e-01 + i 9.17344948e+00
+  Re(uG) = 9.69571435e-01
+  Im(uG) = 9.17344948e+00
+  |1 + uG|^2 = 8.80313870e+01
+  1 + 2 Re(uG) = 2.93914287e+00
+  |uG|^2 = 8.50922442e+01
+  reconstructed = 8.80313870e+01
+
+alpha=0.05, Re_u=0.00000000e+00, minus_Im_u=1.00000000e-06
+  G = 4.82788014e+04 + i 2.23272105e+05
+  uG = 2.23272105e-01 + i -4.82788014e-02
+  Re(uG) = 2.23272105e-01
+  Im(uG) = -4.82788014e-02
+  |1 + uG|^2 = 1.49872549e+00
+  1 + 2 Re(uG) = 1.44654421e+00
+  |uG|^2 = 5.21812755e-02
+  reconstructed = 1.49872549e+00
+
+alpha=0.1, Re_u=5.00000000e-05, minus_Im_u=1.00000000e-06
+  G = 9.23223965e+04 + i 3.02619407e+05
+  uG = 4.91873923e+00 + i 1.50386480e+01
+  Re(uG) = 4.91873923e+00
+  Im(uG) = 1.50386480e+01
+  |1 + uG|^2 = 2.61192407e+02
+  1 + 2 Re(uG) = 1.08374785e+01
+  |uG|^2 = 2.50354928e+02
+  reconstructed = 2.61192407e+02
+

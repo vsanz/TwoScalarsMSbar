@@ -1,0 +1,23 @@
+Borsanyi table summary
+======================
+
+path: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat
+rows: 551
+columns: 3
+header lines:
+  # effective degrees of freedom by  Borsanyi et al., 1606.07494
+  # includes Higgs field
+  #  T[GeV]    		sqrt(gstar)    		 heff
+
+inferred column labels: T[GeV], sqrt(gstar), heff
+T range [GeV]: 1.00000000e-05 to 1.00000000e+06
+table sorted descending in T: True
+table sorted ascending in T: False
+
+column 1 (T[GeV]): min=1.00000000e-05, max=1.00000000e+06
+column 2 (sqrt(gstar)): min=2.13360802e+00, max=1.03648780e+01
+column 3 (heff): min=3.91757289e+00, max=1.04696124e+02
+
+heff column present: True
+use_table_heff_for_yeq selected: True
+In table mode the Boltzmann prefactor uses the tabulated sqrt(gstar)(T), while Yeq uses heff(T).

@@ -1,0 +1,46 @@
+Universal alpha-Re_u benchmark summary
+=====================================
+
+Adapted workflow: scripts/scans/universal_alpha_reu_benchmarks.py built on the existing cached-kernel Boltzmann utilities.
+
+Figure A quantity
+-----------------
+Figure A plots S_full / S_tree with the tree-level no-Sommerfeld baseline S_tree = 1.
+Therefore the plotted quantity is exactly S_full, equivalently sigma_v_full / sigma_v_tree.
+
+Universal background scan
+-------------------------
+Figure A ranges: alpha in logspace(1e-4, 0.3, 120), Re_u in linspace(-5e-5, 5e-5, 140) GeV^-2.
+Figure B ranges: alpha in logspace(1e-4, 0.3, 80), Re_u in linspace(-5e-5, 5e-5, 100) GeV^-2.
+Fixed minus_Im_u = 1.00000000e-08 GeV^-2.
+Fixed dimensional benchmark for the universal background: M = 1000 GeV, mphi = 10 GeV, mu = 1000 GeV.
+Borsanyi table path: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat
+use_table_heff_for_yeq = True
+
+Pilot relic scan
+----------------
+Pilot grid: alpha count = 20, Re_u count = 28, x-grid = 18 points, y quadrature = 8 nodes.
+Pilot log10(Omega_full/Omega_tree) range = [-1.016909, 0.276968].
+Pilot Omega_full/Omega_tree range = [9.618135e-02, 1.892204e+00].
+The pilot looked numerically sensible, so the full production relic scan was run.
+
+Production ranges
+-----------------
+S_full / S_tree min/max = [2.611054e-01, 3.220054e+05].
+Omega_full / Omega_tree min/max = [9.596899e-02, 1.876517e+00].
+
+Scalar overlay
+--------------
+Overlay alpha range = [3.183099e-03, 7.957747e-02].
+Overlay Re_u range = [3.005000e-06, 3.125078e-06] GeV^-2.
+Overlay minus_Im_u range = [4.973592e-25, 1.833465e-08] GeV^-2.
+The scalar-model trajectories are nearly vertical in the (alpha, Re_u) projection: their alpha spans are <= 0.000e+00, while their Re_u spans reach 7.817e-11 GeV^-2.
+Increasing g_kappa shifts the trajectory horizontally by changing alpha = g_kappa^2/(4 pi), so the three benchmark curves appear at three distinct vertical bands.
+Varying rho changes mphi/M and moves the model mainly along those nearly vertical bands; the induced Re_u motion is much larger than the change in minus_Im_u for this lambda_h=1 overlay (max Re_u span 7.817e-11 GeV^-2 versus max minus_Im_u span 2.484e-11 GeV^-2).
+The overlay is a projection into the (alpha, Re_u) plane. The scalar trajectories carry their own minus_Im_u(rho, g_kappa), whereas the universal background heatmaps are shown on the fixed slice minus_Im_u = 1e-8 GeV^-2.
+
+Contours and qualitative interpretation
+---------------------------------------
+A solid black Omega_full h^2 = 0.12 contour is shown in Figure B.
+The Omega_tree contour was not overlaid because Omega_tree is constant across this universal setup when sigma_v_tree_input is fixed to the canonical tree-level value, so a contour in the (alpha, Re_u) plane would be uninformative.
+Within the fixed minus_Im_u = 1e-8 slice, the lambda_h = 1, M = 1 TeV scalar trajectories pass through regions where the full result can differ strongly from the tree baseline, especially in Figure A at lower velocities. In Figure B the relic-density ratio is more moderate but still visibly departs from unity across parts of the same projected plane.

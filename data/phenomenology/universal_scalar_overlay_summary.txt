@@ -1,0 +1,25 @@
+Universal scalar overlay summary
+===============================
+
+curve CSV: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/phenomenology/universal_scalar_overlay_curves.csv
+main figure PDF: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_v2.pdf
+main figure PNG: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_v2.png
+mass-scaling PDF: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_mass_v2.pdf
+mass-scaling PNG: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_mass_v2.png
+raw mass appendix PDF: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_mass_raw_v2.pdf
+rho appendix PDF: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/universal_scalar_overlay_rho_appendix.pdf
+
+Numerical spans
+---------------
+vary lambda_h: max span in Re_u = 8.37758041e-06 GeV^-2, max span in -Im_u = 0.00000000e+00 GeV^-2, max span in alpha = 0.00000000e+00
+vary g_kappa: max span in Re_u = 1.99986667e-08 GeV^-2, max span in -Im_u = 2.21002856e-09 GeV^-2, max span in alpha = 1.14583601e-01
+vary rho: max span in Re_u = 8.68594957e-12 GeV^-2, max span in -Im_u = 2.76026249e-12 GeV^-2, max span in alpha = 0.00000000e+00
+vary M: max span in Re_u = 3.46910069e-05 GeV^-2, max span in -Im_u = 2.03523956e-07 GeV^-2, max span in alpha = 1.38777878e-17
+
+Requested interpretation
+------------------------
+vary lambda_h changes Re_u at fixed alpha, and the change in -Im_u is negligible in this scan.
+vary g_kappa changes alpha and traces the long horizontal motion in the universal plane.
+vary M gives a 1/M^2 rescaling of the contact terms at fixed dimensionless couplings. The collapse of M^2 Re_u and M^2(-Im_u) is exact to numerical precision, with fractional spreads 2.956e-16 and 8.880e-12.
+vary rho mostly affects -Im_u on a smaller absolute scale than the lambda_h-driven motion in Re_u.
+no experimental constraints are imposed in this universal plot.

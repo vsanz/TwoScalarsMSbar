@@ -1,0 +1,29 @@
+Universal relic pilot summary
+============================
+
+M = 3000 GeV, mphi = 10 GeV, mu = 3000 GeV
+sigma_v_tree_input = 2.56996761e-09 GeV^-2
+table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat
+use_table_heff_for_yeq = True
+internal x-grid = 24 points from x=1 to x=100000
+thermal quadrature = 12 nodes, y_max = 8
+
+Plane A
+  panel=1.00000000e-09: full contour=True, standard contour=False, visible displacement=False, max |log10 ratio|=3.036676, Omega_standard range=[8.597382e-03, 8.293014e-02], Omega_full range=[1.052124e-02, 9.354961e+00]
+  panel=1.00000000e-08: full contour=True, standard contour=False, visible displacement=False, max |log10 ratio|=3.036576, Omega_standard range=[8.597382e-03, 8.293014e-02], Omega_full range=[1.061860e-02, 9.352822e+00]
+
+Plane B
+  panel=0.00000000e+00: full contour=False, standard contour=False, visible displacement=False, max |log10 ratio|=0.446415, Omega_standard range=[8.597382e-03, 8.293014e-02], Omega_full range=[8.566048e-03, 1.001263e-01]
+  panel=3.00000000e-05: full contour=False, standard contour=False, visible displacement=False, max |log10 ratio|=2.612040, Omega_standard range=[8.597382e-03, 8.293014e-02], Omega_full range=[4.522621e-01, 3.518895e+00]
+
+Plane C
+  panel=2.00000000e-02: full contour=True, standard contour=False, visible displacement=False, max |log10 ratio|=1.482301, Omega_standard range=[5.937980e-02, 5.937980e-02], Omega_full range=[5.641864e-02, 1.802769e+00]
+  panel=1.00000000e-01: full contour=True, standard contour=False, visible displacement=False, max |log10 ratio|=2.268504, Omega_standard range=[2.335983e-02, 2.335983e-02], Omega_full range=[1.836902e-02, 4.334851e+00]
+
+panels with both contours present: 0
+panels with full-only contour rescue: 4
+panels with visible contour displacement: 0
+universal scan useful enough for paper: True
+higher-resolution production scan worth running: True
+Interpretation: in this pilot the standard slices remain underabundant and do not reach Omega h^2=0.12, while the full calculation creates Omega_full=0.12 contours in several panels. That is already useful phenomenology, even though a same-panel contour displacement cannot yet be shown.
+Experimental bounds should be overlaid only after mapping these EFT/contact parameters onto a microscopic model, for example for self-interactions, indirect detection, CMB, mediator lifetime/BBN, and perturbativity or unitarity.

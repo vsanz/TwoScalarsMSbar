@@ -29,14 +29,23 @@ from simp.sommerfeld import full_enhancement, sommerfeld_factor_yukawa
 from simp.tree_level import sigma_ann_v_tree
 
 
-def _sigma_v_for_mode(params: ModelParams, v: float, mode: str) -> float:
-    tree = sigma_ann_v_tree(params)
+def _sigma_v_for_mode(
+    params: ModelParams,
+    v: float,
+    mode: str,
+    *,
+    sigma_v_tree_input: float | None = None,
+    u_override: complex | None = None,
+) -> float:
+    tree = sigma_ann_v_tree(params) if sigma_v_tree_input is None else sigma_v_tree_input
+    if tree <= 0.0:
+        raise ValueError("sigma_v_tree_input must be positive")
     if mode == "tree":
         return tree
     if mode == "standard":
         return tree * sommerfeld_factor_yukawa(params, v)
     if mode == "full":
-        return tree * full_enhancement(params, v).S_full
+        return tree * full_enhancement(params, v, u_override=u_override).S_full
 
     raise ValueError("mode must be one of 'tree', 'standard', or 'full'")
 
@@ -46,6 +55,8 @@ def thermal_average_sigma_v(
     x: float,
     mode: str = "tree",
     *,
+    sigma_v_tree_input: float | None = None,
+    u_override: complex | None = None,
     epsabs: float = 0.0,
     epsrel: float = 1.0e-5,
     limit: int = 100,
@@ -77,7 +88,13 @@ def thermal_average_sigma_v(
         if y == 0.0:
             return 0.0
         v = y * inv_sqrt_x
-        return y**2 * exp(-(y**2)) * _sigma_v_for_mode(params, v, mode)
+        return y**2 * exp(-(y**2)) * _sigma_v_for_mode(
+            params,
+            v,
+            mode,
+            sigma_v_tree_input=sigma_v_tree_input,
+            u_override=u_override,
+        )
 
     integral, _ = quad(
         integrand,
