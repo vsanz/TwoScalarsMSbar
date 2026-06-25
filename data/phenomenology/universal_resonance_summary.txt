@@ -1,0 +1,51 @@
+Universal local resonance contact scan summary
+=============================================
+
+M = 1.00000000e+03 GeV
+rho = mphi/M = 1.00000000e-02
+mphi = 1.00000000e+01 GeV
+mu = 1.00000000e+03 GeV
+eta3 = 9*pi^2/6 = 1.48044066e+01
+alpha(delta=0) = rho * eta3 = 1.48044066e-01
+fixed uhat_im = M^2(-Im_u) = 1.00000000e-02
+fixed -Im_u = 1.00000000e-08 GeV^-2
+sigma_v_tree_input = 2.56996761e-09 GeV^-2
+Borsanyi table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat
+use_table_heff_for_yeq = True
+
+Part A: fixed-velocity enhancement ranges
+  v=0.2: S_full/S_standard in [3.99192380e-01, 1.12771522e+00]
+  v=0.01: S_full/S_standard in [3.60435545e-01, 1.40707603e+00]
+  v=0.001: S_full/S_standard in [8.51252091e-02, 2.46684388e+00]
+  v=0.0001: S_full/S_standard in [1.24281316e-03, 1.30302122e+02]
+
+Part B: Im_u companion figure
+  uhat_im=0.001: S_full/S_standard in [8.51420820e-02, 2.47463175e+00]
+  uhat_im=0.01: S_full/S_standard in [8.51252091e-02, 2.46684388e+00]
+  uhat_im=0.1: S_full/S_standard in [8.49555222e-02, 2.39094647e+00]
+
+Relic pilot runtime gate
+  pilot grid = 21 delta x 25 uhat_re
+  pilot elapsed time = 23.72 s
+  runtime per Boltzmann point = 0.0434 s
+  estimated production runtime = 3.62 min
+  pilot judged physically useful = True
+
+Part C: relic-density resonance map
+  Omega_full/Omega_standard in [7.86291651e-01, 2.55093937e+00]
+  Omega_standard h^2 = 0.12 contour exists: False
+  Omega_full h^2 = 0.12 contour exists: False
+  both contours exist: False
+  contour displacement visible: False
+
+Part D: scalar overlay
+  in-window overlay points: 7 / 300
+  gk=0.2: delta in [-0.049288, 0.077888], uhat_re in [3.00500000e+00, 3.00500000e+00], uhat_im in [1.83346489e-02, 1.83346490e-02]
+  gk=0.5: delta in [-0.037675, 0.024670], uhat_re in [3.03125001e+00, 3.03125002e+00], uhat_im in [1.11905638e-02, 1.11905659e-02]
+  gk=1: delta in [-0.032590, 0.030084], uhat_re in [3.12500085e+00, 3.12500096e+00], uhat_im in [3.68792034e-12, 4.74058148e-12]
+  lambda_h=1 scalar trajectory intersects an interesting contact-resummed region: True
+
+Interpretation
+  The resonance maps are expressed directly in the universal variables alpha, Re_u and Im_u before specialising to the scalar model.
+  The appendix Im_u scan shows that Im_u does affect the resummed enhancement, but the lambda_h=1 scalar overlay varies mostly in uhat_re over the plotted window.
+  This is why the scalar mapping can look more sensitive to Re_u even though the denominator depends on both parts of u through |1 + u G|^2.
