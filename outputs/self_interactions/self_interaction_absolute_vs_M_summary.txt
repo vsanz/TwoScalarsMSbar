@@ -1,0 +1,42 @@
+Absolute-M self-interaction scan summary
+=======================================
+
+Physics setup: lambda_h=4, lambda_m=1, lambda_3=0, mu=M, delta=0, eta=eta3_num=14.342589336656
+Masses included: 75, 100, 150, 200, 300, 500, 1000 GeV
+Main velocity: v=1e-04
+z range at v=1e-4 over 30<=M/m_phi<=300: [3.00000000e-03, 3.00000000e-02]
+z range at v=1e-3: [3.00000000e-02, 3.00000000e-01]
+z range at v=1e-2: [3.00000000e-01, 3.00000000e+00]
+
+M=75 GeV: max sigma/M = 1.29912313e+00 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: [79.9018, 139.446], [255, 300]
+M=100 GeV: max sigma/M = 5.48067572e-01 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: [30, 123.455]
+M=150 GeV: max sigma/M = 1.62390392e-01 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: [30, 90.6696]
+M=200 GeV: max sigma/M = 6.85084465e-02 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: none
+M=300 GeV: max sigma/M = 2.02987990e-02 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: none
+M=500 GeV: max sigma/M = 4.38454057e-03 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: none
+M=1000 GeV: max sigma/M = 5.48067572e-04 at M/m_phi=30, U_el=9.98367263e-01, interpretation=near a broad elastic maximum
+  0.1--1 cm^2/g intervals: none
+
+M^(-3) scaling checks at v=1e-4
+-----------------------------
+Rmass=30: scaled sigma*M^3 in [5.48067572e+05, 5.48067572e+05], max fractional deviation from mean = 7.81597009e-14
+Rmass=300: scaled sigma*M^3 in [9.23452240e+04, 9.23452240e+04], max fractional deviation from mean = 6.73061606e-12
+On this delta=0, eta=eta3_num slice the matched dimensionless quantities alpha, g_kappa, uhat_re and uhat_im are M-independent at fixed M/m_phi, so any residual departure from exact M^(-3) scaling is numerical rather than a physical scaling violation.
+
+Masses entering the 0.1--1 cm^2/g band at v=1e-4: 75 GeV, 100 GeV, 150 GeV
+Maximum unitarity fraction across the scan = 9.99998517e-01 at M=75 GeV, v=1e-02, M/m_phi=190.3125
+Largest numerical refinement variation = 5.07682086e-03
+Maximum fractional deviation from exact M^(-3) scaling in the representative checks = 6.73061606e-12
+Invalid points after refinement = 0
+Higher partial waves should remain subleading for the main v=1e-4 figure because z stays in 0.003--0.03, while they may matter for parts of the v=1e-2 diagnostic where z reaches 3.
+CSV = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_absolute_vs_M.csv
+Summary = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_absolute_vs_M_summary.txt
+Crossings = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_absolute_vs_M_crossings.txt
+Figure PDF = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_absolute_vs_mass_hierarchy_Mscan.pdf
+Figure PNG = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_absolute_vs_mass_hierarchy_Mscan.png

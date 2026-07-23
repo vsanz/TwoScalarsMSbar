@@ -1,0 +1,9 @@
+Relic vs alpha summary
+======================
+
+points: 55
+max_tree_conv_rel: 1.013630e-04
+max_standard_conv_rel: 1.665702e-02
+max_full_conv_rel: 1.650473e-02
+warn_convergence_points: 54
+failed_points: 0

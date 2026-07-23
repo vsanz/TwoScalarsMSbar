@@ -44,6 +44,7 @@ OUT_CSV = DATA_DIR / "relic_rescue_scan.csv"
 SUMMARY_FILE = DATA_DIR / "relic_rescue_scan_summary.txt"
 CONVERGENCE_FILE = DATA_DIR / "relic_rescue_convergence.txt"
 PAPER_SUMMARY_PDF = PAPER_DIR / "relic_rescue_summary.pdf"
+FIG5_COMBINED_PDF = PAPER_DIR / "fig5_combined.pdf"
 
 LAMBDA_3 = 0.0
 OMEGA_LOW = 0.09
@@ -55,6 +56,9 @@ RHO_CRIT_OVER_H2 = 1.05375e-5
 GCHI = 1.0
 Y_MAX = 8.0
 N_Y_NODES = 36
+RHO_LABEL = r"$\rho=m_\phi/M$"
+RHO_SHORT_LABEL = r"$\rho$"
+PANEL_LETTERS = "abcdefghijklmnopqrstuvwxyz"
 
 FIELDNAMES = [
     "M",
@@ -508,7 +512,7 @@ def plot_slice(rows, M, lh, lm, n) -> None:
     except Exception:
         pass
     ax.set_xscale("log")
-    ax.set_xlabel(r"$r=m_\phi/M$")
+    ax.set_xlabel(RHO_LABEL)
     ax.set_ylabel(r"$\eta/\eta_n-1$")
     fig.colorbar(mesh, ax=ax, label=r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
     path = FIG_DIR / f"rescue_contours_{slice_name(M, lh, lm, n)}.pdf"
@@ -520,7 +524,7 @@ def plot_slice(rows, M, lh, lm, n) -> None:
     fig, ax = plt.subplots(figsize=(6.4, 4.5), constrained_layout=True)
     mesh = ax.pcolormesh(r_values, delta_values, classes, shading="auto", cmap=cmap, vmin=-0.5, vmax=5.5)
     ax.set_xscale("log")
-    ax.set_xlabel(r"$r=m_\phi/M$")
+    ax.set_xlabel(RHO_LABEL)
     ax.set_ylabel(r"$\eta/\eta_n-1$")
     cbar = fig.colorbar(mesh, ax=ax, ticks=list(CLASS_TO_INT.values()))
     cbar.ax.set_yticklabels(list(CLASS_TO_INT.keys()), fontsize=7)
@@ -657,7 +661,50 @@ def write_convergence(rows) -> None:
     CONVERGENCE_FILE.write_text("".join(lines), encoding="utf-8")
 
 
-def plot_all(rows, pilot: bool) -> None:
+def plot_summary_panel(ax, rows, row):
+    M, lh, lm, n = float(row["M"]), float(row["lambda_h"]), float(row["lambda_m"]), int(float(row["n"]))
+    r_values, delta_values, log_ratio = grid(rows, M, lh, lm, n, "log10_ratio_full_standard")
+    _, _, omega_full = grid(rows, M, lh, lm, n, "omega_full")
+    _, _, omega_standard = grid(rows, M, lh, lm, n, "omega_standard")
+    finite = log_ratio[np.isfinite(log_ratio)]
+    vmax = max(abs(float(np.nanmin(finite))), abs(float(np.nanmax(finite)))) if finite.size else 1.0
+    mesh = ax.pcolormesh(
+        r_values,
+        delta_values,
+        log_ratio,
+        shading="auto",
+        cmap="coolwarm",
+        norm=TwoSlopeNorm(vcenter=0.0, vmin=-vmax, vmax=vmax),
+    )
+    try:
+        ax.contour(r_values, delta_values, omega_full, levels=[OMEGA_OBS], colors="black", linewidths=1.8)
+        ax.contour(r_values, delta_values, omega_standard, levels=[OMEGA_OBS], colors="0.45", linestyles="--", linewidths=1.6)
+    except Exception:
+        pass
+    ax.set_xscale("log")
+    ax.set_title(rf"$M={M/1000:g}\,$TeV, $\lambda_h={lambda_label(lh)}$, $\lambda_m={lm:g}$")
+    ax.set_xlabel(RHO_SHORT_LABEL)
+    return mesh
+
+
+def save_summary_panel_exports(rows, chosen) -> list[Path]:
+    paths: list[Path] = []
+    PAPER_DIR.mkdir(parents=True, exist_ok=True)
+    for index, row in enumerate(chosen):
+        letter = PANEL_LETTERS[index]
+        path = PAPER_DIR / f"fig5_panel_{letter}.pdf"
+        fig, ax = plt.subplots(figsize=(4.8, 3.8), constrained_layout=True)
+        mesh = plot_summary_panel(ax, rows, row)
+        ax.set_ylabel(r"$\eta/\eta_n-1$")
+        cbar = fig.colorbar(mesh, ax=ax)
+        cbar.set_label(r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
+        fig.savefig(path, bbox_inches="tight")
+        plt.close(fig)
+        paths.append(path)
+    return paths
+
+
+def plot_all(rows, pilot: bool) -> list[Path]:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     PAPER_DIR.mkdir(parents=True, exist_ok=True)
     M_values, lambda_h_values, lambda_m_values, n_values, *_ = scan_definition(pilot)
@@ -684,26 +731,14 @@ def plot_all(rows, pilot: bool) -> None:
     fig, axes = plt.subplots(1, len(chosen), figsize=(4.0 * len(chosen), 3.4), constrained_layout=True, sharey=True)
     axes = np.atleast_1d(axes)
     for ax, row in zip(axes, chosen):
-        M, lh, lm, n = float(row["M"]), float(row["lambda_h"]), float(row["lambda_m"]), int(float(row["n"]))
-        r_values, delta_values, log_ratio = grid(rows, M, lh, lm, n, "log10_ratio_full_standard")
-        _, _, omega_full = grid(rows, M, lh, lm, n, "omega_full")
-        _, _, omega_standard = grid(rows, M, lh, lm, n, "omega_standard")
-        finite = log_ratio[np.isfinite(log_ratio)]
-        vmax = max(abs(float(np.nanmin(finite))), abs(float(np.nanmax(finite)))) if finite.size else 1.0
-        mesh = ax.pcolormesh(r_values, delta_values, log_ratio, shading="auto", cmap="coolwarm", norm=TwoSlopeNorm(vcenter=0.0, vmin=-vmax, vmax=vmax))
-        try:
-            ax.contour(r_values, delta_values, omega_full, levels=[OMEGA_OBS], colors="black", linewidths=1.8)
-            ax.contour(r_values, delta_values, omega_standard, levels=[OMEGA_OBS], colors="0.45", linestyles="--", linewidths=1.6)
-        except Exception:
-            pass
-        ax.set_xscale("log")
-        ax.set_title(rf"$M={M/1000:g}\,$TeV, $\lambda_h={lambda_label(lh)}$, $\lambda_m={lm:g}$")
-        ax.set_xlabel(r"$r$")
+        mesh = plot_summary_panel(ax, rows, row)
     axes[0].set_ylabel(r"$\eta/\eta_n-1$")
     cbar = fig.colorbar(mesh, ax=axes)
     cbar.set_label(r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
     fig.savefig(PAPER_SUMMARY_PDF, bbox_inches="tight")
+    fig.savefig(FIG5_COMBINED_PDF, bbox_inches="tight")
     plt.close(fig)
+    return save_summary_panel_exports(rows, chosen)
 
 
 def main() -> None:
@@ -716,7 +751,7 @@ def main() -> None:
 
     run_scan(args)
     rows = current_rows(load_rows(), args.pilot)
-    plot_all(rows, args.pilot)
+    panel_paths = plot_all(rows, args.pilot)
     summary = write_summary(rows)
     if not args.skip_convergence:
         write_convergence(rows)
@@ -726,6 +761,9 @@ def main() -> None:
     if not args.skip_convergence:
         print(f"wrote {CONVERGENCE_FILE}")
     print(f"wrote {PAPER_SUMMARY_PDF}")
+    print(f"wrote {FIG5_COMBINED_PDF}")
+    for path in panel_paths:
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

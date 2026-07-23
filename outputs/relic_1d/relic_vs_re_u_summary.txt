@@ -1,0 +1,9 @@
+Relic vs re_u summary
+=====================
+
+points: 221
+max_tree_conv_rel: 9.103677e-05
+max_standard_conv_rel: 1.666348e-02
+max_full_conv_rel: 1.654919e-02
+warn_convergence_points: 221
+failed_points: 0

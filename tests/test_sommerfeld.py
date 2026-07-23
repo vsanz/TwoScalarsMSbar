@@ -83,14 +83,11 @@ def test_full_enhancement_matches_mathematica_benchmark_v001():
 
     result = full_enhancement(params, 0.001)
     expected_standard = 8.769351150203315
-    expected_full = 8.741335338768854
+    expected_denominator = 1.003203394429045
+    expected_full = 8.741348180045664
 
     assert math.isclose(result.S_standard, expected_standard, rel_tol=5.0e-7)
-    assert math.isclose(
-        result.denominator,
-        expected_standard / expected_full,
-        rel_tol=5.0e-7,
-    )
+    assert math.isclose(result.denominator, expected_denominator, rel_tol=5.0e-7)
     assert math.isclose(result.S_full, expected_full, rel_tol=5.0e-7)
 
 
@@ -107,14 +104,11 @@ def test_full_enhancement_matches_mathematica_benchmark_v002():
 
     result = full_enhancement(params, 0.002)
     expected_standard = 7.449980189787555
-    expected_full = 7.4278488325584044
+    expected_denominator = 1.002976816803032
+    expected_full = 7.42786656298904
 
     assert math.isclose(result.S_standard, expected_standard, rel_tol=5.0e-7)
-    assert math.isclose(
-        result.denominator,
-        expected_standard / expected_full,
-        rel_tol=5.0e-7,
-    )
+    assert math.isclose(result.denominator, expected_denominator, rel_tol=5.0e-7)
     assert math.isclose(result.S_full, expected_full, rel_tol=5.0e-7)
 
 

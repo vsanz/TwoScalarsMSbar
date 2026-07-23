@@ -1,0 +1,16 @@
+Pilot relic-target bracketing summary
+====================================
+
+Root bracket range in uhat_im: [1.0e-08, 1.0e+00]
+Target relic abundance: Omega h^2 = 0.120
+Production solver settings: x_final=1.0e+08, n_x=81, n_y=8, rtol=1.0e-06, atol=1.0e-12
+
+Alpha scan
+  points: 14
+  standard roots bracketed/solved: 14/14
+  full roots bracketed/solved: 14/14
+
+Re_u scan
+  points: 22
+  standard roots bracketed/solved: 22/22
+  full roots bracketed/solved: 22/22

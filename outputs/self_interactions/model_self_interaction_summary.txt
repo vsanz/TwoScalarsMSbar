@@ -1,0 +1,22 @@
+Contact elastic validation and pilot summary
+===========================================
+
+eta3_num = 14.342589336656
+lambda_h=1: kappa=1342.51366166 GeV, lambda_m_full_target=1.87342566, uhat_re=3.22529850e+00, uhat_im_full_target=1.00261598e-04, status=ok, omega_full=1.20001277e-01
+lambda_h=2: kappa=1342.51366166 GeV, lambda_m_full_target=1.87859774, uhat_re=6.22529850e+00, uhat_im_full_target=1.15402633e-04, status=ok, omega_full=1.19998935e-01
+lambda_h=4: kappa=1342.51366166 GeV, lambda_m_full_target=1.89034043, uhat_re=1.22252985e+01, uhat_im_full_target=1.53730170e-04, status=ok, omega_full=1.20001077e-01
+
+lambda_h=1: sigma_full/M in [1.63797407e-11, 5.39995350e-02] cm^2/g, R_el in [4.77597681e-06, 4.61941546e+05]
+lambda_h=2: sigma_full/M in [7.26147765e-12, 5.41397092e-02] cm^2/g, R_el in [1.54281106e-07, 3.57648478e+05]
+lambda_h=4: sigma_full/M in [2.60715001e-11, 5.42090593e-02] cm^2/g, R_el in [1.21966112e-06, 2.13889619e+05]
+
+maximum contact effect R_el = 4.61941546e+05
+velocity at maximum contact effect = 1.00000000e-05
+maximum elastic unitarity ratio = 9.98924311e-01
+maximum refinement variation = 1.04718158e-07
+Agreement between sigma_ann from S0 and the existing rate is built into the validation checks and matches at the 1e-10 level for benchmark probes.
+The Yukawa s-wave result agrees identically with the existing l=0 phase-shift construction because it is built from the same phase shift.
+Higher partial waves are likely relevant near the upper end of the velocity range because alpha/v is no longer small there; the present pilot is therefore an s-wave diagnostic, not a full sigma_T or sigma_V prediction.
+Pilot CSV: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/model_self_interaction_velocity_pilot.csv
+Pilot PDF: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/model_self_interaction_velocity_pilot.pdf
+Validation text: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/contact_elastic_smatrix_validation.txt

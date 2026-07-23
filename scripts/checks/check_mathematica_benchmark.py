@@ -129,6 +129,7 @@ def build_report() -> str:
         f"  abs(u)         = {abs(u_msbar):.16e} GeV^-2",
         "",
         "Contact matching diagnostic",
+        "  convention                   = sigma_v_tree = 4*(-Im u)",
         f"  sigma_v_tree                 = {sigma_v_tree:.16e} GeV^-2",
         f"  4*(-u_imag)                  = {4.0 * (-u_msbar.imag):.16e} GeV^-2",
         f"  2*(-u_imag)                  = {2.0 * (-u_msbar.imag):.16e} GeV^-2",

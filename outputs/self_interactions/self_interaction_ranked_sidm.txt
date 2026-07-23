@@ -1,0 +1,53 @@
+Table B: points closest to sigma/M = 0.1 cm^2/g
+===============================================
+
+1. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=4, kappa=949.30051 GeV
+   lambda_m_full_target=0.79663807, uhat_re=12.112647, uhat_im=0.00021743447, branch=positive_min, residual=9.905e-06
+   v=1.000e-05, sigma_full/M=5.47816604e-02 cm^2/g, sigma_Reu0/M=5.57776248e-06 cm^2/g, R_el=9.82144015e+03
+   U_el=9.97910096e-01, z=Mv/m_phi=2.00000000e-03, conv_var=2.906e-05
+
+2. M/m_phi=150, M=1000 GeV, m_phi=6.66667 GeV, delta=+0.000, lambda_h=4, kappa=1096.1578 GeV
+   lambda_m_full_target=1.1043502, uhat_re=12.150197, uhat_im=0.00018810342, branch=positive_min, residual=3.588e-06
+   v=1.000e-05, sigma_full/M=5.47581368e-02 cm^2/g, sigma_Reu0/M=9.09670714e-07 cm^2/g, R_el=6.01955586e+04
+   U_el=9.97481587e-01, z=Mv/m_phi=1.50000000e-03, conv_var=nan
+
+3. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=3, kappa=949.30051 GeV
+   lambda_m_full_target=0.80091327, uhat_re=9.1126471, uhat_im=0.00020001475, branch=positive_min, residual=3.272e-06
+   v=1.000e-05, sigma_full/M=5.47401262e-02 cm^2/g, sigma_Reu0/M=5.57342838e-06 cm^2/g, R_el=9.82162548e+03
+   U_el=9.97153504e-01, z=Mv/m_phi=2.00000000e-03, conv_var=nan
+
+4. M/m_phi=150, M=1000 GeV, m_phi=6.66667 GeV, delta=+0.000, lambda_h=3, kappa=1096.1578 GeV
+   lambda_m_full_target=1.10931, uhat_re=9.1501969, uhat_im=0.00016940384, branch=positive_min, residual=4.215e-06
+   v=1.000e-05, sigma_full/M=5.47336309e-02 cm^2/g, sigma_Reu0/M=8.95334745e-07 cm^2/g, R_el=6.11320305e+04
+   U_el=9.97035185e-01, z=Mv/m_phi=1.50000000e-03, conv_var=nan
+
+5. M/m_phi=150, M=1000 GeV, m_phi=6.66667 GeV, delta=+0.000, lambda_h=2, kappa=1096.1578 GeV
+   lambda_m_full_target=1.1139507, uhat_re=6.1501969, uhat_im=0.00015279363, branch=positive_min, residual=5.763e-06
+   v=1.000e-05, sigma_full/M=5.46793990e-02 cm^2/g, sigma_Reu0/M=8.83871678e-07 cm^2/g, R_el=6.18635038e+04
+   U_el=9.96047288e-01, z=Mv/m_phi=1.50000000e-03, conv_var=nan
+
+6. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=2, kappa=949.30051 GeV
+   lambda_m_full_target=0.80492215, uhat_re=6.1126471, uhat_im=0.00018434087, branch=positive_min, residual=2.166e-07
+   v=1.000e-05, sigma_full/M=5.46390938e-02 cm^2/g, sigma_Reu0/M=5.56988607e-06 cm^2/g, R_el=9.80973276e+03
+   U_el=9.95313085e-01, z=Mv/m_phi=2.00000000e-03, conv_var=6.202e-04
+
+7. M/m_phi=150, M=1000 GeV, m_phi=6.66667 GeV, delta=+0.000, lambda_h=1, kappa=1096.1578 GeV
+   lambda_m_full_target=1.1182545, uhat_re=3.1501969, uhat_im=0.00013815509, branch=positive_min, residual=8.230e-06
+   v=1.000e-05, sigma_full/M=5.44784628e-02 cm^2/g, sigma_Reu0/M=8.74761299e-07 cm^2/g, R_el=6.22780899e+04
+   U_el=9.92387009e-01, z=Mv/m_phi=1.50000000e-03, conv_var=nan
+
+8. M/m_phi=300, M=1000 GeV, m_phi=3.33333 GeV, delta=+0.000, lambda_h=4, kappa=775.10062 GeV
+   lambda_m_full_target=0.48589924, uhat_re=12.075098, uhat_im=0.00026257595, branch=positive_min, residual=2.899e-06
+   v=1.000e-05, sigma_full/M=5.44695774e-02 cm^2/g, sigma_Reu0/M=5.81903915e-05 cm^2/g, R_el=9.36057930e+02
+   U_el=9.92225151e-01, z=Mv/m_phi=3.00000000e-03, conv_var=nan
+
+9. M/m_phi=300, M=1000 GeV, m_phi=3.33333 GeV, delta=+0.000, lambda_h=3, kappa=775.10062 GeV
+   lambda_m_full_target=0.48933376, uhat_re=9.0750978, uhat_im=0.00024711106, branch=positive_min, residual=3.238e-06
+   v=1.000e-05, sigma_full/M=5.42869174e-02 cm^2/g, sigma_Reu0/M=5.81921556e-05 cm^2/g, R_el=9.32890642e+02
+   U_el=9.88897792e-01, z=Mv/m_phi=3.00000000e-03, conv_var=nan
+
+10. M/m_phi=100, M=1000 GeV, m_phi=10 GeV, delta=+0.000, lambda_h=4, kappa=1342.5137 GeV
+   lambda_m_full_target=1.714526, uhat_re=12.225298, uhat_im=0.00015372908, branch=positive_min, residual=2.275e-06
+   v=1.000e-05, sigma_full/M=5.42090593e-02 cm^2/g, sigma_Reu0/M=2.62878390e-07 cm^2/g, R_el=2.06213448e+05
+   U_el=9.87479518e-01, z=Mv/m_phi=1.00000000e-03, conv_var=nan
+

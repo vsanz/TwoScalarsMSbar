@@ -1,0 +1,42 @@
+Targeted self-interaction benchmark scan summary
+===============================================
+
+eta3_num = 14.342589336656
+Grid = 8 mass ratios x 3 delta slices x 4 lambda_h values x 7 velocities = 672 rows
+Root/branch convention follows the completed model scan: choose the smallest positive perturbative lambda_m branch when multiple positive branches exist.
+Production Boltzmann settings reused: x_final=1.0e+08, n_x=81, n_y=8, rtol=1.0e-06, atol=1.0e-12
+
+maximum sigma_el^(s)/M = 5.47816604e-02 cm^2/g at M/m_phi=200, delta=+0.000, lambda_h=4, v=1.000e-05
+  lambda_m_full_target=0.79663807, uhat_re=12.112647, uhat_im=0.00021743447, U_el=9.97910096e-01, z=2.00000000e-03
+
+valid dwarf-scale points entering 0.1--1 cm^2/g = 0
+largest contact-induced ratio after the Re u = 0 floor cut = 2.80674592e+04 at M/m_phi=50, delta=+0.000, lambda_h=4, v=1.000e-05
+largest elastic unitarity fraction = 9.99957027e-01 at M/m_phi=200, delta=+0.000, lambda_h=2, v=1.000e-02
+points with U_el > 0.95 = 71
+maximum refinement variation = 3.53972921e-03
+invalid rows after refinement = 0
+masked ratio-heatmap cells at v=1e-4 from the reference floor = 12
+missing/invalid heatmap cells at v=1e-4 = 0
+
+Refinement checkpoints
+----------------------
+largest_sigma: variation=2.90615083e-05
+closest_sidm: variation=2.90615083e-05
+largest_contact: variation=3.53972921e-03
+largest_unitarity: variation=6.20192312e-04
+
+Recommended benchmarks for a final publication figure
+--------------------------------------------
+largest_sigma: M/m_phi=200, delta=+0.000, lambda_h=4, v=1.000e-05, sigma/M=5.47816604e-02, R_el=9.82144015e+03, U_el=9.97910096e-01, z=2.00000000e-03
+closest_sidm: M/m_phi=200, delta=+0.000, lambda_h=4, v=1.000e-05, sigma/M=5.47816604e-02, R_el=9.82144015e+03, U_el=9.97910096e-01, z=2.00000000e-03
+largest_contact: M/m_phi=50, delta=+0.000, lambda_h=4, v=1.000e-05, sigma/M=4.15571864e-02, R_el=2.80674592e+04, U_el=7.57011299e-01, z=5.00000000e-04
+largest_unitarity: M/m_phi=200, delta=+0.000, lambda_h=2, v=1.000e-02, sigma/M=5.48940295e-08, R_el=1.01137224e+00, U_el=9.99957027e-01, z=2.00000000e+00
+
+Output files
+------------
+scan CSV = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_benchmark_scan.csv
+ranked dwarf table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_ranked_dwarf.txt
+ranked SIDM table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_ranked_sidm.txt
+ranked contact table = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_ranked_contact_effect.txt
+absolute heat map = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_scan_dwarf_absolute.pdf
+ratio heat map = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_scan_dwarf_ratio.pdf

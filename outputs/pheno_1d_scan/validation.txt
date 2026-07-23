@@ -1,0 +1,10 @@
+Validation summary
+==================
+
+alpha->0 check at alpha=1e-6, v=0.1: S=1.000015202714e+00
+u->0 check at v=2.0e-01: denominator=1.000000000000e+00, S_full/S=1.000000000000e+00
+u->0 check at v=1.0e-02: denominator=1.000000000000e+00, S_full/S=1.000000000000e+00
+u->0 check at v=1.0e-03: denominator=1.000000000000e+00, S_full/S=1.000000000000e+00
+u->0 check at v=1.0e-04: denominator=1.000000000000e+00, S_full/S=1.000000000000e+00
+Benchmark Im_u=-1.472921211180e-08 GeV^-2
+Benchmark uhat_im=1.472921211180e-02

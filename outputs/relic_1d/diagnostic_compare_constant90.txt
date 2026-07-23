@@ -1,0 +1,4 @@
+Diagnostic table-vs-constant90 comparison
+omega_table=4.75945834e-03
+omega_constant90=4.69829935e-03
+relative_shift=1.28499884e-02

@@ -1,0 +1,21 @@
+Model relic-contour pilot summary
+================================
+
+Pilot grid: 8 Rmass x 9 lambda_h x 3 delta = 216 points
+root-success fraction among allowed points = 96/96 = 1.000000
+multiple-root points (positive perturbative branches) = 96
+perturbativity/stability exclusions = 120
+minimum uhat_im target ratio = 1.05248255
+maximum uhat_im target ratio = 5.33352585
+minimum lambda_m target ratio = 0.97506287
+maximum lambda_m target ratio = 0.99864399
+delta=-0.02: uhat_im ratio in [1.05248255, 4.65791218]
+delta=+0.00: uhat_im ratio in [1.05427329, 5.33352585]
+delta=+0.02: uhat_im ratio in [1.05272817, 4.85867745]
+effect remains large away from delta=0 = True
+representative nearest-to-benchmark match check: diff = 0.00000000e+00
+estimated runtime for full grid: not yet reliable from the interrupted first run; recompute after adding resume/checkpointing before full scan.
+
+Stop point
+----------
+Pilot completed; full scan intentionally not run yet.

@@ -1,0 +1,67 @@
+Factor-4 Contact Update Summary
+===============================
+
+Old convention: Im u = -0.5 sigma_v_tree
+New convention: Im u = -0.25 sigma_v_tree
+
+Validation
+----------
+pytest -q: PASSED
+python scripts/checks/check_mathematica_benchmark.py: PASSED
+
+Figure Mapping Used For Panel Exports
+------------------------------------
+Figure 2: scripts/figures/plot_one_point_enhancement.py
+Figure 3: scripts/figures/plot_paper_relic_lambdah_summary.py
+Figure 5: scripts/checks/check_mini_grid_factorisation_lowv.py
+
+Regenerated Figures
+-------------------
+- figures/paper/fig2_combined.pdf
+- figures/paper/fig2_panel_a.pdf
+- figures/paper/fig2_panel_b.pdf
+- figures/paper/fig2_panel_c.pdf
+- figures/paper/fig3_combined.pdf
+- figures/paper/fig3_panel_a.pdf
+- figures/paper/fig3_panel_b.pdf
+- figures/paper/fig3_panel_c.pdf
+- figures/paper/fig5_combined.pdf
+- figures/paper/fig5_panel_a.pdf
+- figures/paper/fig5_panel_b.pdf
+- figures/paper/fig5_panel_c.pdf
+- figures/paper/fig5_panel_d.pdf
+- figures/paper/relic_lambdah_ratio_only.pdf
+- figures/paper/relic_lambdah_scan_summary.pdf
+- figures/paper/relic_rescue_contour_best.pdf
+- figures/paper/relic_rescue_contour_best_v2.pdf
+- figures/paper/relic_rescue_contour_best_with_band.pdf
+- figures/checks/one_point_enhancement.pdf
+- figures/checks/mini_grid_log10_full_over_standard_v0p2.pdf
+- figures/checks/mini_grid_log10_full_over_standard_v0p01.pdf
+- figures/checks/mini_grid_log10_full_over_standard_v0p001.pdf
+- figures/checks/mini_grid_log10_full_over_standard_v0p0001.pdf
+- figures/phenomenology/rescue_contours_M3000_lh4pi_lm1_n3.pdf
+- figures/phenomenology/rescue_classes_M3000_lh4pi_lm1_n3.pdf
+
+Rescue Slice Scope
+------------------
+The rescue recomputation was targeted to the paper best slice
+M = 3000 GeV, lambda_h = 4 pi, lambda_m = 1, n = 3,
+which is the slice used by relic_rescue_contour_best_v2.pdf and the matching
+rescue_contours/rescue_classes outputs above.
+
+Main Numerical Changes
+----------------------
+Fixed-velocity S_full/S_standard scans (combined fig5 source):
+  min = 9.82233918e-01 at v=1.0e-04 from mini_grid_factorisation_M1000_mphi10_v0p0001.csv
+  max = 1.01032679e+00 at v=1.0e-04 from mini_grid_factorisation_M1000_mphi10_v0p0001.csv
+Lambda_h relic scan Omega_full/Omega_standard:
+  min = 4.77428755e-01 at eta/eta3=1.030000, lambda_h=0.00000000e+00
+  max = 8.00476247e+00 at eta/eta3=1.060000, lambda_h=1.25663706e+01
+Best rescue slice Omega_full/Omega_standard:
+  min = 1.15709163e+00 at rho=4.14616956e-05, delta=+0.070000
+  max = 1.20181072e+02 at rho=1.96841945e-02, delta=+0.040000
+Relic-rescue contour displacement:
+  still visible = yes
+  full_rescues_underabundant_standard points = 24
+  best-slice paper contour check: both full and standard 0.12 contours are present in relic_rescue_contour_best_v2.pdf

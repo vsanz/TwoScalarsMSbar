@@ -1,0 +1,87 @@
+Contact elastic s-matrix validation points
+=========================================
+
+weak_off_resonance
+  S0_yukawa = (0.9939842047557257-0.10952351663513889j)
+  S0_full = (0.9922585007406158-0.11835545377439725j)
+  |S0_full| = 9.992922223905e-01
+  sigma_el_yukawa_s = 7.559671257965e-02 GeV^-2
+  sigma_el_reference_s = 7.554611117407e-02 GeV^-2
+  sigma_el_full_s = 8.839150060708e-02 GeV^-2
+  sigma_ann_from_S0_vrel = 1.778209639426e-05 GeV^-2
+  sigma_ann_existing_vrel = 1.778209639427e-05 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 4.291011990176e-13
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 3.516986062232e-03
+  annihilation unitarity ratio = 2.830108539684e-06
+
+third_resonance_benchmark
+  S0_yukawa = (-0.8716063068256042+0.49020653392404995j)
+  S0_full = (-0.23823753123832445+0.9684564003627201j)
+  |S0_full| = 9.973288929406e-01
+  sigma_el_yukawa_s = 2.351929849574e+01 GeV^-2
+  sigma_el_reference_s = 2.343194629739e+01 GeV^-2
+  sigma_el_full_s = 1.552663043424e+01 GeV^-2
+  sigma_ann_from_S0_vrel = 6.704258381558e-05 GeV^-2
+  sigma_ann_existing_vrel = 6.704258381558e-05 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 9.059419880941e-14
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 6.177849957927e-01
+  annihilation unitarity ratio = 1.067015861190e-05
+
+positive_reu
+  S0_yukawa = (-0.8716063068256042+0.49020653392404995j)
+  S0_full = (0.7226812383120166+0.688275586457113j)
+  |S0_full| = 9.979937149707e-01
+  sigma_el_yukawa_s = 2.351929849574e+01 GeV^-2
+  sigma_el_reference_s = 2.329020773498e+01 GeV^-2
+  sigma_el_full_s = 3.459703907400e+00 GeV^-2
+  sigma_ann_from_S0_vrel = 5.037286057290e-05 GeV^-2
+  sigma_ann_existing_vrel = 5.037286057290e-05 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 6.650235917505e-14
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 1.376572446243e-01
+  annihilation unitarity ratio = 8.017089757855e-06
+
+negative_reu
+  S0_yukawa = (-0.8716063068256042+0.49020653392404995j)
+  S0_full = (-0.9441062144794744-0.29950731517890444j)
+  |S0_full| = 9.904752273855e-01
+  sigma_el_yukawa_s = 2.351929849574e+01 GeV^-2
+  sigma_el_reference_s = 2.329020773498e+01 GeV^-2
+  sigma_el_full_s = 2.431123740083e+01 GeV^-2
+  sigma_ann_from_S0_vrel = 2.382436079866e-04 GeV^-2
+  sigma_ann_existing_vrel = 2.382436079867e-04 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 2.386979502944e-14
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 9.673134012558e-01
+  annihilation unitarity ratio = 3.791764787112e-05
+
+pure_real_u
+  S0_yukawa = (-0.8716063068256042+0.49020653392404995j)
+  S0_full = (-0.2356182998448217+0.95804755906934j)
+  |S0_full| = 9.865957169279e-01
+  sigma_el_yukawa_s = 2.351929849574e+01 GeV^-2
+  sigma_el_reference_s = 2.308344871697e+01 GeV^-2
+  sigma_el_full_s = 1.535992323492e+01 GeV^-2
+  sigma_ann_from_S0_vrel = 3.346285176218e-04 GeV^-2
+  sigma_ann_existing_vrel = 3.346285176218e-04 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 2.775557561563e-15
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 6.111519270875e-01
+  annihilation unitarity ratio = 5.325778267903e-05
+
+absorptive_point
+  S0_yukawa = (-0.8716063068256042+0.49020653392404995j)
+  S0_full = (-0.23823753123832445+0.9684564003627201j)
+  |S0_full| = 9.973288929406e-01
+  sigma_el_yukawa_s = 2.351929849574e+01 GeV^-2
+  sigma_el_reference_s = 2.343194629739e+01 GeV^-2
+  sigma_el_full_s = 1.552663043424e+01 GeV^-2
+  sigma_ann_from_S0_vrel = 6.704258381558e-05 GeV^-2
+  sigma_ann_existing_vrel = 6.704258381558e-05 GeV^-2
+  |sigma_ann mismatch| / sigma_ann_existing = 9.059419880941e-14
+  |S0_yukawa - exp(2i delta0^Y)| = 0.000000000000e+00
+  elastic unitarity ratio = 6.177849957927e-01
+  annihilation unitarity ratio = 1.067015861190e-05
+

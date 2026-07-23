@@ -6,27 +6,27 @@ Maximum Omega_full/Omega_standard point:
   eta/eta3 = 1.060000
   lambda_h = 1.25663706e+01
   Re_u = 3.79456179e-05
-  Im_u = -3.75974462e-08
-  omega_tree = 3.05671723e-03
-  omega_standard = 3.55064446e-04
-  omega_full = 2.79277860e-03
-  Omega_full/Omega_standard = 7.86555409e+00
+  Im_u = -1.87987231e-08
+  omega_tree = 3.05672803e-03
+  omega_standard = 3.55065240e-04
+  omega_full = 2.84221291e-03
+  Omega_full/Omega_standard = 8.00476247e+00
 
 Minimum Omega_full/Omega_standard point:
   eta = 1.52485388e+01
   eta/eta3 = 1.030000
-  lambda_h = -3.00000000e-01
-  Re_u = -6.60470524e-07
-  Im_u = -3.34039910e-08
-  omega_tree = 3.51422451e-03
-  omega_standard = 5.91509414e-04
-  omega_full = 1.65068057e-04
-  Omega_full/Omega_standard = 2.79062435e-01
+  lambda_h = 0.00000000e+00
+  Re_u = 2.39529476e-07
+  Im_u = -1.67019955e-08
+  omega_tree = 3.51419470e-03
+  omega_standard = 5.91502133e-04
+  omega_full = 2.82400127e-04
+  Omega_full/Omega_standard = 4.77428755e-01
 
 Any points with Omega_full > Omega_standard: True
 Any simple-stable points with Omega_full > Omega_standard: True
 
 Convergence status between x_final=1e5 and 1e6 for selected points:
-  eta/eta3=1.000000, lambda_h=1.00000000e-01: rel_change=1.22962357e-01, converged_flag=False
-  eta/eta3=1.030000, lambda_h=-3.00000000e-01: rel_change=2.92192780e-01, converged_flag=False
-  eta/eta3=1.060000, lambda_h=1.25663706e+01: rel_change=1.23319200e-01, converged_flag=False
+  eta/eta3=1.000000, lambda_h=1.00000000e-01: rel_change=5.20995181e-01, converged_flag=False
+  eta/eta3=1.030000, lambda_h=0.00000000e+00: rel_change=5.55495121e-01, converged_flag=False
+  eta/eta3=1.060000, lambda_h=1.25663706e+01: rel_change=3.15449032e-01, converged_flag=False

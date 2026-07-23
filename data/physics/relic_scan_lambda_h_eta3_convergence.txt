@@ -2,20 +2,20 @@ Relic lambda_h eta_3 convergence
 ================================
 
 eta = 1.48044066e+01, eta/eta3 = 1.000000, lambda_h = 1.00000000e-01
-  x_final = 1e+04: omega_standard = 7.07129647e-04, omega_full = 6.60629367e-04, ratio_full_standard = 9.34240799e-01
-  x_final = 1e+05: omega_standard = 5.86038557e-04, omega_full = 6.15970519e-04, ratio_full_standard = 1.05107507e+00
-  x_final = 1e+06: omega_standard = 5.33035561e-04, omega_full = 6.38809971e-04, ratio_full_standard = 1.19843781e+00
+  x_final = 1e+04: omega_standard = 7.07128339e-04, omega_full = 1.30238666e-04, ratio_full_standard = 1.84179673e-01
+  x_final = 1e+05: omega_standard = 7.02938354e-04, omega_full = 3.94934497e-04, ratio_full_standard = 5.61833759e-01
+  x_final = 1e+06: omega_standard = 5.33034454e-04, omega_full = 6.25206134e-04, ratio_full_standard = 1.17291880e+00
   converged_flag_1e5_to_1e6 = False
 
-eta = 1.52485388e+01, eta/eta3 = 1.030000, lambda_h = -3.00000000e-01
-  x_final = 1e+04: omega_standard = 5.23063004e-04, omega_full = 3.95449075e-04, ratio_full_standard = 7.56025703e-01
-  x_final = 1e+05: omega_standard = 5.91509414e-04, omega_full = 1.65068057e-04, ratio_full_standard = 2.79062435e-01
-  x_final = 1e+06: omega_standard = 4.17221414e-04, omega_full = 1.64495106e-04, ratio_full_standard = 3.94263334e-01
+eta = 1.52485388e+01, eta/eta3 = 1.030000, lambda_h = 0.00000000e+00
+  x_final = 1e+04: omega_standard = 5.23063376e-04, omega_full = 5.83821125e-04, ratio_full_standard = 1.11615753e+00
+  x_final = 1e+05: omega_standard = 5.91502133e-04, omega_full = 2.82400127e-04, ratio_full_standard = 4.77428755e-01
+  x_final = 1e+06: omega_standard = 4.55232581e-04, omega_full = 4.88951043e-04, ratio_full_standard = 1.07406865e+00
   converged_flag_1e5_to_1e6 = False
 
 eta = 1.56926710e+01, eta/eta3 = 1.060000, lambda_h = 1.25663706e+01
-  x_final = 1e+04: omega_standard = 4.90099872e-04, omega_full = 2.99840805e-03, ratio_full_standard = 6.11795314e+00
-  x_final = 1e+05: omega_standard = 3.55064446e-04, omega_full = 2.79277860e-03, ratio_full_standard = 7.86555409e+00
-  x_final = 1e+06: omega_standard = 4.11481520e-04, omega_full = 2.88122036e-03, ratio_full_standard = 7.00206503e+00
+  x_final = 1e+04: omega_standard = 4.90092054e-04, omega_full = 3.02753021e-03, ratio_full_standard = 6.17747254e+00
+  x_final = 1e+05: omega_standard = 3.55065240e-04, omega_full = 2.84221291e-03, ratio_full_standard = 8.00476247e+00
+  x_final = 1e+06: omega_standard = 4.11533098e-04, omega_full = 2.50425871e-03, ratio_full_standard = 6.08519393e+00
   converged_flag_1e5_to_1e6 = False
 

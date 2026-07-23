@@ -1,0 +1,42 @@
+Fixed-coupling self-interaction ratio scan versus mass hierarchy
+=============================================================
+
+Principal benchmark: M=1000 GeV, lambda_h=4, lambda_m=1, lambda_3=0, mu=M, eta=eta3_num=14.342589336656, delta=0
+This scan does not impose Omega h^2 = 0.12. The fixed lambda_m=1 benchmark isolates elastic rescattering; the annihilation normalisation could be adjusted independently to satisfy the relic abundance.
+Reference denominator floor used for masking in the publication figure: sigma_el,Reu0^(s)/M < 1e-12 cm^2/g
+Ratio representation used in the publication figure: log10_ratio
+Sampled mass-hierarchy points: 281
+
+v = 1e-04
+  finite R_el range = [5.12730420e-06, 1.21758740e+01]
+  maximum finite R_el at M/m_phi = 62.785714
+  sigma_el_full^(s)/M maximum = 5.48067572e-04 cm^2/g at M/m_phi = 30
+  z = Mv/m_phi range = [3.00000000e-03, 3.00000000e-02]
+  the largest ratio does not rely on an extreme absorption-only reference zero.
+  masked intervals: none
+
+v = 1e-03
+  finite R_el range = [1.09642518e-05, 6.49503985e-01]
+  maximum finite R_el at M/m_phi = 300
+  sigma_el_full^(s)/M maximum = 2.28511612e-06 cm^2/g at M/m_phi = 218.03571
+  z = Mv/m_phi range = [3.00000000e-02, 3.00000000e-01]
+  the largest ratio does not rely on an extreme absorption-only reference zero.
+  masked intervals: none
+
+v = 1e-02
+  finite R_el range = [7.00532200e-02, 6.74711166e+03]
+  maximum finite R_el at M/m_phi = 73.392857
+  sigma_el_full^(s)/M maximum = 5.48961485e-08 cm^2/g at M/m_phi = 190.07143
+  z = Mv/m_phi range = [3.00000000e-01, 3.00000000e+00]
+  the largest ratio coincides with an absorption-only reference anti-resonance (very small denominator).
+  masked intervals: none
+
+0.1--1 cm^2/g reference band reached: False
+overall maximum sigma_el_full^(s)/M = 5.48067572e-04 cm^2/g at v=1e-04, M/m_phi=30
+maximum unitarity saturation fraction across full and reference = 9.99995628e-01
+largest refinement variation = 3.92059610e-04
+Higher partial waves are likely negligible at v=1e-4 (z in 3e-3--3e-2) and still plausibly subleading at v=1e-3 (z in 3e-2--3e-1), but they may matter for the upper part of the v=1e-2 curve where z spans 0.3--3.
+CSV = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/self_interactions/self_interaction_ratio_vs_mass_hierarchy.csv
+Publication ratio figure = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_ratio_vs_mass_hierarchy.pdf
+Absolute diagnostic figure = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_absolute_vs_mass_hierarchy.pdf
+Unmasked ratio diagnostic = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/self_interaction_ratio_vs_mass_hierarchy_unmasked.pdf

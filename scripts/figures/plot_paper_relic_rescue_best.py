@@ -47,6 +47,7 @@ R_MAX = 2.5e-2
 DELTA_MIN = -0.08
 DELTA_MAX = 0.08
 COLOR_ABS_LIMIT = 1.5
+RHO_LABEL = r"$\rho=m_\phi/M$"
 
 
 def parse_bool(value: str) -> bool:
@@ -228,7 +229,7 @@ def make_plot(rows: list[dict[str, float | str | bool]], *, output_pdf: Path, ou
     ax.set_xscale("log")
     ax.set_xlim(R_MIN, R_MAX)
     ax.set_ylim(DELTA_MIN, DELTA_MAX)
-    ax.set_xlabel(r"$r=m_\phi/M$")
+    ax.set_xlabel(RHO_LABEL)
     ax.set_ylabel(r"$\delta=\eta/\eta_3-1$")
     ax.grid(True, which="major", color="0.65", linewidth=0.7, alpha=0.25)
     ax.grid(False, which="minor")

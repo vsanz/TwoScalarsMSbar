@@ -1,0 +1,19 @@
+benchmark_name: 'validated_eta3_benchmark'
+benchmark_description: 'Repository eta_3 benchmark from scripts/checks/check_boltzmann_eta3_point.py'
+M: 1000.0
+mphi: 10.0
+rho: 0.01
+mu: 1000.0
+alpha_benchmark: 0.14804406601634038
+Re_u: 5.325528889244719e-07
+Im_u: -1.472921211179588e-08
+uhat_re: 0.5325528889244718
+uhat_im: 0.01472921211179588
+diagnostic_velocity: 0.0001
+diagnostic_csv: 'outputs/pheno_1d_scan/alpha_resonance_diagnostic.csv'
+alpha_left: 0.14117325496942512
+alpha_peak: 0.14342589336655795
+alpha_right: 0.14573453806545303
+S_peak: 178706.58987235342
+left_right_criterion: 'S(v=1e-4) = 0.1 * S_peak'
+resonance_bands: [{'n': 1, 'alpha_hulthen': 0.016449340668482266, 'alpha_peak': 0.01679454614793432, 'alpha_left': 0.016257559846564455, 'alpha_right': 0.017357103225559892, 'S_peak': 23781.541119389567}, {'n': 2, 'alpha_hulthen': 0.06579736267392906, 'alpha_peak': 0.06447127571740731, 'alpha_left': 0.06329736267392906, 'alpha_right': 0.06568866702175515, 'S_peak': 83350.13293781616}, {'n': 3, 'alpha_hulthen': 0.14804406601634038, 'alpha_peak': 0.1434366674483213, 'alpha_left': 0.1416323715056005, 'alpha_right': 0.1453054025318535, 'S_peak': 178670.62083397497}]

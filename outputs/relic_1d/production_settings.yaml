@@ -1,0 +1,14 @@
+x_initial: 1.0
+x_final: 100000000.0
+ODE_method: 'adaptive fallback: Radau -> BDF -> LSODA -> RK45 -> BDF(relaxed)'
+rtol: 1e-06
+atol: 1e-12
+velocity_grid_range: [0.0, 8.0]
+velocity_grid_point_count: 8
+effective_v_min_at_x_final: 1.588405740098553e-05
+effective_v_scale_target: 'v ~ y/sqrt(x)'
+thermal_grid_range: [1.0, 100000000.0]
+thermal_grid_point_count: 81
+g_star_heff_table: '/Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat'
+interpolation_method: 'log-space PCHIP for sqrt(gstar), heff(T), and sigma_v(x)'
+convergence_thresholds: "{'epsilon_xfinal': 0.005, 'epsilon_velocity_grid': 0.005, 'epsilon_thermal_grid': 0.005, 'epsilon_ODE': 0.002, 'combined': 0.01}"

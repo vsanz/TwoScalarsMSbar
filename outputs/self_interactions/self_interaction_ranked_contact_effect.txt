@@ -1,0 +1,53 @@
+Table C: largest genuine contact effects
+========================================
+
+1. M/m_phi=50, M=1000 GeV, m_phi=20 GeV, delta=+0.000, lambda_h=4, kappa=1898.601 GeV
+   lambda_m_full_target=3.5279806, uhat_re=12.450631, uhat_im=0.00011923962, branch=positive_min, residual=1.268e-05
+   v=1.000e-05, sigma_full/M=4.15571864e-02 cm^2/g, sigma_Reu0/M=1.48061804e-06 cm^2/g, R_el=2.80674592e+04
+   U_el=7.57011299e-01, z=Mv/m_phi=5.00000000e-04, conv_var=3.540e-03
+
+2. M/m_phi=40, M=1000 GeV, m_phi=25 GeV, delta=+0.000, lambda_h=4, kappa=2122.7005 GeV
+   lambda_m_full_target=4.4309849, uhat_re=12.56332, uhat_im=0.00011572475, branch=positive_min, residual=6.976e-06
+   v=1.000e-05, sigma_full/M=2.94630210e-02 cm^2/g, sigma_Reu0/M=1.70935480e-06 cm^2/g, R_el=1.72363403e+04
+   U_el=5.36702354e-01, z=Mv/m_phi=4.00000000e-04, conv_var=nan
+
+3. M/m_phi=30, M=1000 GeV, m_phi=33.3333 GeV, delta=+0.000, lambda_h=4, kappa=2451.0834 GeV
+   lambda_m_full_target=5.9340238, uhat_re=12.751185, uhat_im=0.00011827277, branch=positive_min, residual=1.155e-05
+   v=1.000e-05, sigma_full/M=1.37557614e-02 cm^2/g, sigma_Reu0/M=1.26357197e-06 cm^2/g, R_el=1.08864091e+04
+   U_el=2.50576800e-01, z=Mv/m_phi=3.00000000e-04, conv_var=nan
+
+4. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=3, kappa=949.30051 GeV
+   lambda_m_full_target=0.80091327, uhat_re=9.1126471, uhat_im=0.00020001475, branch=positive_min, residual=3.272e-06
+   v=1.000e-05, sigma_full/M=5.47401262e-02 cm^2/g, sigma_Reu0/M=5.57342838e-06 cm^2/g, R_el=9.82162548e+03
+   U_el=9.97153504e-01, z=Mv/m_phi=2.00000000e-03, conv_var=nan
+
+5. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=4, kappa=949.30051 GeV
+   lambda_m_full_target=0.79663807, uhat_re=12.112647, uhat_im=0.00021743447, branch=positive_min, residual=9.905e-06
+   v=1.000e-05, sigma_full/M=5.47816604e-02 cm^2/g, sigma_Reu0/M=5.57776248e-06 cm^2/g, R_el=9.82144015e+03
+   U_el=9.97910096e-01, z=Mv/m_phi=2.00000000e-03, conv_var=2.906e-05
+
+6. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=2, kappa=949.30051 GeV
+   lambda_m_full_target=0.80492215, uhat_re=6.1126471, uhat_im=0.00018434087, branch=positive_min, residual=2.166e-07
+   v=1.000e-05, sigma_full/M=5.46390938e-02 cm^2/g, sigma_Reu0/M=5.56988607e-06 cm^2/g, R_el=9.80973276e+03
+   U_el=9.95313085e-01, z=Mv/m_phi=2.00000000e-03, conv_var=6.202e-04
+
+7. M/m_phi=200, M=1000 GeV, m_phi=5 GeV, delta=+0.000, lambda_h=1, kappa=949.30051 GeV
+   lambda_m_full_target=0.80864615, uhat_re=3.1126471, uhat_im=0.00017035371, branch=positive_min, residual=1.098e-06
+   v=1.000e-05, sigma_full/M=5.42026735e-02 cm^2/g, sigma_Reu0/M=5.56701094e-06 cm^2/g, R_el=9.73640507e+03
+   U_el=9.87363193e-01, z=Mv/m_phi=2.00000000e-03, conv_var=nan
+
+8. M/m_phi=75, M=1000 GeV, m_phi=13.3333 GeV, delta=+0.000, lambda_h=2, kappa=1550.2012 GeV
+   lambda_m_full_target=2.3344354, uhat_re=6.3004038, uhat_im=9.4440218e-05, branch=positive_min, residual=6.772e-06
+   v=3.000e-05, sigma_full/M=6.09025335e-03 cm^2/g, sigma_Reu0/M=1.25034571e-06 cm^2/g, R_el=4.87085558e+03
+   U_el=9.98467871e-01, z=Mv/m_phi=2.25000000e-03, conv_var=nan
+
+9. M/m_phi=75, M=1000 GeV, m_phi=13.3333 GeV, delta=+0.000, lambda_h=3, kappa=1550.2012 GeV
+   lambda_m_full_target=2.3279012, uhat_re=9.3004038, uhat_im=0.00011320155, branch=positive_min, residual=1.940e-05
+   v=3.000e-05, sigma_full/M=6.09293018e-03 cm^2/g, sigma_Reu0/M=1.25163110e-06 cm^2/g, R_el=4.86799201e+03
+   U_el=9.98906724e-01, z=Mv/m_phi=2.25000000e-03, conv_var=nan
+
+10. M/m_phi=75, M=1000 GeV, m_phi=13.3333 GeV, delta=+0.000, lambda_h=1, kappa=1550.2012 GeV
+   lambda_m_full_target=2.3403173, uhat_re=3.3004038, uhat_im=7.9004453e-05, branch=positive_min, residual=1.764e-05
+   v=3.000e-05, sigma_full/M=6.08029902e-03 cm^2/g, sigma_Reu0/M=1.24951526e-06 cm^2/g, R_el=4.86612626e+03
+   U_el=9.96835906e-01, z=Mv/m_phi=2.25000000e-03, conv_var=nan
+

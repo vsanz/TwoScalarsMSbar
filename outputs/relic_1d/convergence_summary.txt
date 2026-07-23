@@ -1,0 +1,22 @@
+Relic convergence diagnostics
+============================
+
+Current scan convergence metric mixes effects.
+It compares the main and convergence runs in scripts/scans/scan_relic_contact_1d.py using omega_h2.
+The compared runs differ simultaneously in x_final, n_x_average, and n_y_nodes.
+The relative change is |Omega_convergence - Omega_main| / Omega_convergence.
+That means the denominator is the tighter run, but the metric is not x_final-only.
+
+Representative points: alpha_left, alpha_peak, alpha_right, alpha_max_ratio_shift, re_u_zero, re_u_benchmark, re_u_min_omega_full, re_u_max_omega_full, im_u_min, im_u_benchmark, im_u_max
+Selected x_final = 1e+08 based on the smallest tested x_final with max successive shift < 0.500%, when available.
+Compared with previous x_final = 1e+07
+epsilon_xfinal = 1.051348e-02
+epsilon_velocity_grid = 2.669851e-03
+epsilon_thermal_grid = 1.197387e-04
+epsilon_ODE = 1.120955e-04
+combined_refinement_variation = 2.453585e-03
+
+Dominant source: late-time physical evolution with x_final, not a local resonance-grid failure.
+The long-distance cache evaluates the Sommerfeld solution directly at each thermal quadrature node, so there is no separate sigma(v) table extrapolation in this workflow.
+The recommended production setting is x_final=1e+08, x_points_per_decade=10, n_y_nodes=8, low_v_factor=1, rtol=1.0e-06, atol=1.0e-12.
+The selected settings satisfy the <1% combined-variation target at the representative points.

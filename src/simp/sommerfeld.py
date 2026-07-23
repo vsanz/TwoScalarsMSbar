@@ -9,6 +9,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from simp.parameters import ModelParams
+from simp.tree_level import sigma_ann_v_tree
 
 EULER_GAMMA = 0.5772156649015329
 
@@ -137,16 +138,13 @@ def contact_coupling_u_msbar(params: ModelParams) -> complex:
     """Short-distance contact coupling u(mu) used in the MSbar resummation."""
     r = params.r
     m_squared = params.M**2
-    amplitude = (
-        params.lambda_m
-        + 2.0 * params.kappa**2 / (m_squared * (r**2 - 2.0))
-        - 3.0 * params.kappa * params.lambda_3 / (m_squared * (r**2 - 4.0))
-    )
     re_u = 0.5 * (
         6.0 * params.lambda_h / m_squared
         + (params.kappa**2 / params.M**4) / (4.0 - r**2)
     )
-    im_u = -0.5 * np.sqrt(1.0 - r**2) * amplitude**2 / (4.0 * pi * m_squared)
+    # sigma_ann_v_tree returns sigma_ann * v_rel with v_rel = 2 v, so the
+    # matching convention is Im u = -sigma_ann_v_tree / 4.
+    im_u = -0.25 * sigma_ann_v_tree(params)
     return complex(re_u, im_u)
 
 

@@ -34,6 +34,10 @@ OUT_PDF = OUT_DIR / "relic_lambdah_scan_summary.pdf"
 OUT_PNG = OUT_DIR / "relic_lambdah_scan_summary.png"
 RATIO_ONLY_PDF = OUT_DIR / "relic_lambdah_ratio_only.pdf"
 RATIO_ONLY_PNG = OUT_DIR / "relic_lambdah_ratio_only.png"
+FIG3_COMBINED_PDF = OUT_DIR / "fig3_combined.pdf"
+FIG3_PANEL_A_PDF = OUT_DIR / "fig3_panel_a.pdf"
+FIG3_PANEL_B_PDF = OUT_DIR / "fig3_panel_b.pdf"
+FIG3_PANEL_C_PDF = OUT_DIR / "fig3_panel_c.pdf"
 
 X_PROBES = [20.0, 30.0, 100.0, 1.0e3, 1.0e4, 1.0e5]
 LAMBDA_BOUNDARY = 4.0 * pi
@@ -143,6 +147,106 @@ def params_from_row(row: dict[str, float | bool | str]) -> ModelParams:
     )
 
 
+def contact_panel_arrays(
+    rows: list[dict[str, float | bool | str]],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    eta3_rows = sorted(
+        [row for row in rows if np.isclose(float(row["eta_over_eta3"]), 1.0)],
+        key=lambda row: float(row["lambda_h"]),
+    )
+    lambda_h = np.array([float(row["lambda_h"]) for row in eta3_rows])
+    re_u = np.array([float(row["Re_u"]) for row in eta3_rows])
+    minus_im_u = np.array([-float(row["Im_u"]) for row in eta3_rows])
+    return lambda_h, re_u, minus_im_u
+
+
+def plot_contact_panel(
+    ax: plt.Axes,
+    rows: list[dict[str, float | bool | str]],
+) -> None:
+    lambda_h, re_u, minus_im_u = contact_panel_arrays(rows)
+    line_re, = ax.plot(lambda_h, re_u, marker="o", ms=4.0, color="#0072B2", label=r"${\rm Re}\,u$")
+    set_lambdah_axis(ax)
+    ax.axhline(0.0, color="black", linewidth=0.8)
+    ax.axvline(LAMBDA_BOUNDARY, color="0.25", linestyle=":", linewidth=1.1)
+    ax.axvspan(LAMBDA_BOUNDARY, 15.0, color="0.5", alpha=0.10, lw=0)
+    ax.set_xlabel(r"$\lambda_h$")
+    ax.set_ylabel(r"$u_{\overline{\rm MS}}\ [{\rm GeV}^{-2}]$")
+    ax.grid(True, which="major", color="0.86", linewidth=0.7)
+    ax.grid(True, which="minor", color="0.93", linewidth=0.45)
+    ax2 = ax.twinx()
+    line_im, = ax2.plot(
+        lambda_h,
+        minus_im_u,
+        marker="s",
+        ms=3.8,
+        color="#D55E00",
+        label=r"$-{\rm Im}\,u$",
+    )
+    ax2.set_ylabel(r"$-{\rm Im}\,u\ [{\rm GeV}^{-2}]$", color="#D55E00")
+    ax2.tick_params(axis="y", labelcolor="#D55E00")
+    ax2.grid(False)
+    ax.legend(
+        [line_re, line_im],
+        [r"${\rm Re}\,u$", r"$-{\rm Im}\,u$"],
+        frameon=False,
+        loc="upper left",
+        bbox_to_anchor=(0.08, 0.82),
+    )
+
+
+def thermal_panel_arrays(
+    row: dict[str, float | bool | str],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    best_params = params_from_row(row)
+    sigma_tree = sigma_ann_v_tree(best_params)
+    x_probe = np.array(X_PROBES, dtype=float)
+    standard_over_tree = np.array(
+        [float(row[f"thermal_standard_over_tree_at_x_{suffix_for_x(x)}"]) for x in x_probe]
+    )
+    full_over_standard = np.array(
+        [float(row[f"thermal_full_over_standard_at_x_{suffix_for_x(x)}"]) for x in x_probe]
+    )
+    thermal_standard = sigma_tree * standard_over_tree
+    thermal_full = thermal_standard * full_over_standard
+    return x_probe, np.full_like(x_probe, sigma_tree), thermal_standard, thermal_full
+
+
+def plot_thermal_panel(
+    ax_top: plt.Axes,
+    ax_bottom: plt.Axes,
+    row: dict[str, float | bool | str],
+) -> None:
+    x_probe, thermal_tree, thermal_standard, thermal_full = thermal_panel_arrays(row)
+    full_over_standard = thermal_full / thermal_standard
+
+    ax_top.loglog(x_probe, thermal_tree, marker="o", ms=4.0, color="#0072B2", label="tree")
+    ax_top.loglog(x_probe, thermal_standard, marker="o", ms=4.0, color="#009E73", label="standard")
+    ax_top.loglog(x_probe, thermal_full, marker="o", ms=4.0, color="#D55E00", label="full")
+    ax_top.set_ylabel(r"$\langle\sigma v_{\rm rel}\rangle\ [{\rm GeV}^{-2}]$")
+    ax_top.grid(True, which="major", color="0.86", linewidth=0.7)
+    ax_top.grid(True, which="minor", color="0.93", linewidth=0.45)
+    ax_top.tick_params(labelbottom=False)
+    ax_top.text(
+        0.16,
+        0.81,
+        r"$\eta/\eta_3=1.06,\ \lambda_h=4\pi$",
+        transform=ax_top.transAxes,
+        fontsize=8.8,
+        color="0.2",
+    )
+    ax_top.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.08, 0.78), handlelength=1.6)
+
+    ax_bottom.semilogx(x_probe, full_over_standard, marker="o", ms=4.0, color="black")
+    ax_bottom.axhline(1.0, color="0.45", linestyle="--", linewidth=1.0)
+    ax_bottom.set_xlabel(r"$x=M/T$")
+    ax_bottom.set_ylabel(r"$\langle\sigma v\rangle_{\rm full}/\langle\sigma v\rangle_{\rm standard}$")
+    ax_bottom.grid(True, which="major", color="0.86", linewidth=0.7)
+    ax_bottom.grid(True, which="minor", color="0.93", linewidth=0.45)
+    ax_bottom.set_xlim(min(x_probe), max(x_probe))
+    ax_bottom.set_ylim(0.0, 0.3)
+
+
 def make_figure(rows: list[dict[str, float | bool | str]]) -> tuple[dict[str, float | bool | str], dict[str, float | bool | str]]:
     max_row = max(rows, key=lambda row: float(row["ratio_full_standard"]))
     min_row = min(rows, key=lambda row: float(row["ratio_full_standard"]))
@@ -173,74 +277,15 @@ def make_figure(rows: list[dict[str, float | bool | str]]) -> tuple[dict[str, fl
 
     plot_ratio_panel(ax_a, rows)
     add_panel_label(ax_a, "(a)")
-
-    eta3_rows = sorted(
-        [row for row in rows if np.isclose(float(row["eta_over_eta3"]), 1.0)],
-        key=lambda row: float(row["lambda_h"]),
-    )
-    lambda_h = np.array([float(row["lambda_h"]) for row in eta3_rows])
-    re_u = np.array([float(row["Re_u"]) for row in eta3_rows])
-    minus_im_u = np.array([-float(row["Im_u"]) for row in eta3_rows])
-    line_re, = ax_b.plot(lambda_h, re_u, marker="o", ms=4.0, color="#0072B2", label=r"${\rm Re}\,u$")
-    set_lambdah_axis(ax_b)
-    ax_b.axhline(0.0, color="black", linewidth=0.8)
-    ax_b.axvline(LAMBDA_BOUNDARY, color="0.25", linestyle=":", linewidth=1.1)
-    ax_b.axvspan(LAMBDA_BOUNDARY, 15.0, color="0.5", alpha=0.10, lw=0)
-    ax_b.set_xlabel(r"$\lambda_h$")
-    ax_b.set_ylabel(r"$u_{\overline{\rm MS}}\ [{\rm GeV}^{-2}]$")
-    ax_b.grid(True, which="major", color="0.86", linewidth=0.7)
-    ax_b.grid(True, which="minor", color="0.93", linewidth=0.45)
+    plot_contact_panel(ax_b, rows)
     add_panel_label(ax_b, "(b)")
-    ax_b2 = ax_b.twinx()
-    line_im, = ax_b2.plot(lambda_h, minus_im_u, marker="s", ms=3.8, color="#D55E00", label=r"$-{\rm Im}\,u$")
-    ax_b2.set_ylabel(r"$-{\rm Im}\,u\ [{\rm GeV}^{-2}]$", color="#D55E00")
-    ax_b2.tick_params(axis="y", labelcolor="#D55E00")
-    ax_b2.grid(False)
-    ax_b.legend([line_re, line_im], [r"${\rm Re}\,u$", r"$-{\rm Im}\,u$"], frameon=False, loc="upper left", bbox_to_anchor=(0.08, 0.82))
-
-    best_params = params_from_row(max_row)
-    sigma_tree = sigma_ann_v_tree(best_params)
-    x_probe = np.array(X_PROBES, dtype=float)
-    standard_over_tree = np.array(
-        [float(max_row[f"thermal_standard_over_tree_at_x_{suffix_for_x(x)}"]) for x in x_probe]
-    )
-    full_over_standard = np.array(
-        [float(max_row[f"thermal_full_over_standard_at_x_{suffix_for_x(x)}"]) for x in x_probe]
-    )
-    thermal_tree = np.full_like(x_probe, sigma_tree)
-    thermal_standard = sigma_tree * standard_over_tree
-    thermal_full = thermal_standard * full_over_standard
-
-    ax_c.loglog(x_probe, thermal_tree, marker="o", ms=4.0, color="#0072B2", label="tree")
-    ax_c.loglog(x_probe, thermal_standard, marker="o", ms=4.0, color="#009E73", label="standard")
-    ax_c.loglog(x_probe, thermal_full, marker="o", ms=4.0, color="#D55E00", label="full")
-    ax_c.set_ylabel(r"$\langle\sigma v_{\rm rel}\rangle\ [{\rm GeV}^{-2}]$")
-    ax_c.grid(True, which="major", color="0.86", linewidth=0.7)
-    ax_c.grid(True, which="minor", color="0.93", linewidth=0.45)
-    ax_c.tick_params(labelbottom=False)
+    plot_thermal_panel(ax_c, ax_c_ratio, max_row)
     add_panel_label(ax_c, "(c)")
-    ax_c.text(
-        0.16,
-        0.81,
-        r"$\eta/\eta_3=1.06,\ \lambda_h=4\pi$",
-        transform=ax_c.transAxes,
-        fontsize=8.8,
-        color="0.2",
-    )
-    ax_c.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.08, 0.78), ncols=1, handlelength=1.6)
-
-    ax_c_ratio.semilogx(x_probe, full_over_standard, marker="o", ms=4.0, color="black")
-    ax_c_ratio.axhline(1.0, color="0.45", linestyle="--", linewidth=1.0)
-    ax_c_ratio.set_xlabel(r"$x=M/T$")
-    ax_c_ratio.set_ylabel(r"$\langle\sigma v\rangle_{\rm full}/\langle\sigma v\rangle_{\rm standard}$")
-    ax_c_ratio.grid(True, which="major", color="0.86", linewidth=0.7)
-    ax_c_ratio.grid(True, which="minor", color="0.93", linewidth=0.45)
-    ax_c_ratio.set_xlim(min(x_probe), max(x_probe))
-    ax_c_ratio.set_ylim(0.0, 0.3)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_PDF, bbox_inches="tight")
     fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight")
+    fig.savefig(FIG3_COMBINED_PDF, bbox_inches="tight")
     plt.close(fig)
     return max_row, min_row
 
@@ -265,6 +310,24 @@ def make_ratio_only(rows: list[dict[str, float | bool | str]]) -> None:
     plot_ratio_panel(ax, rows, standalone=True)
     fig.savefig(RATIO_ONLY_PDF, bbox_inches="tight")
     fig.savefig(RATIO_ONLY_PNG, dpi=300, bbox_inches="tight")
+    fig.savefig(FIG3_PANEL_A_PDF, bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_contact_only(rows: list[dict[str, float | bool | str]]) -> None:
+    fig, ax = plt.subplots(figsize=(6.2, 4.7), constrained_layout=True)
+    plot_contact_panel(ax, rows)
+    fig.savefig(FIG3_PANEL_B_PDF, bbox_inches="tight")
+    plt.close(fig)
+
+
+def make_thermal_only(row: dict[str, float | bool | str]) -> None:
+    fig = plt.figure(figsize=(6.8, 5.4), constrained_layout=True)
+    grid = fig.add_gridspec(2, 1, height_ratios=[2.25, 1.0], hspace=0.06)
+    ax_top = fig.add_subplot(grid[0, 0])
+    ax_bottom = fig.add_subplot(grid[1, 0], sharex=ax_top)
+    plot_thermal_panel(ax_top, ax_bottom, row)
+    fig.savefig(FIG3_PANEL_C_PDF, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -272,10 +335,16 @@ def main() -> None:
     rows = read_rows(SCAN_CSV)
     max_row, min_row = make_figure(rows)
     make_ratio_only(rows)
+    make_contact_only(rows)
+    make_thermal_only(max_row)
     print(f"saved PDF: {OUT_PDF}")
     print(f"saved PNG: {OUT_PNG}")
     print(f"saved ratio-only PDF: {RATIO_ONLY_PDF}")
     print(f"saved ratio-only PNG: {RATIO_ONLY_PNG}")
+    print(f"saved combined panel export: {FIG3_COMBINED_PDF}")
+    print(f"saved panel export: {FIG3_PANEL_A_PDF}")
+    print(f"saved panel export: {FIG3_PANEL_B_PDF}")
+    print(f"saved panel export: {FIG3_PANEL_C_PDF}")
     print(
         "maximum Omega_full/Omega_standard: "
         f"{float(max_row['ratio_full_standard']):.8e} "

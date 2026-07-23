@@ -1,0 +1,9 @@
+Relic vs im_u summary
+=====================
+
+points: 42
+max_tree_conv_rel: 9.969526e-05
+max_standard_conv_rel: 1.766131e-02
+max_full_conv_rel: 1.598995e-02
+warn_convergence_points: 42
+failed_points: 0

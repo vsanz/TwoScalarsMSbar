@@ -1,0 +1,20 @@
+Near-third-resonance lambda_m-kappa contour summary
+==================================================
+
+numerical eta3_num used = 14.342589336656
+eta_left = 14.117325496943
+eta_peak = 14.342589336656
+eta_right = 14.573453806545
+
+Resonance windows by mass
+-------------------------
+M=300 GeV: kappa_left=729.52767791, kappa_peak=735.32501625, kappa_right=741.21944456
+M=500 GeV: kappa_left=941.81618238, kappa_peak=949.30051399, kappa_right=956.91018822
+M=1000 GeV: kappa_left=1331.92921838, kappa_peak=1342.51366166, kappa_right=1353.27536616
+M=3000 GeV: kappa_left=2306.96907832, kappa_peak=2325.30187185, kappa_right=2343.94169081
+
+root-success fraction = 992/992 = 1.000000
+number of multiple-root points = 992
+maximum separation |lambda_m_full-lambda_m_standard| = 0.03667128 at M=3000 GeV, kappa=2325.45538457, branch=b1
+maximum numerical refinement variation = 9.99193237e-04
+output CSV = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/model_resonance/relic_contours_lambda_m_kappa.csv

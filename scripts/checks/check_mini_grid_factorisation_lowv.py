@@ -36,6 +36,9 @@ MPHI = 10.0
 LAMBDA_H = 0.1
 LAMBDA_3 = 0.0
 VELOCITIES = (0.2, 1.0e-2, 1.0e-3, 1.0e-4)
+PAPER_DIR = REPO_ROOT / "figures" / "paper"
+FIG5_COMBINED_PDF = PAPER_DIR / "fig5_combined.pdf"
+FIG5_PANEL_PDFS = tuple(PAPER_DIR / f"fig5_panel_{letter}.pdf" for letter in ("a", "b", "c", "d"))
 RESONANCE_ETAS = (
     np.pi**2 / 6.0,
     4.0 * np.pi**2 / 6.0,
@@ -91,6 +94,67 @@ def save_heatmap(
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output)
     plt.close(fig)
+
+
+def draw_ratio_heatmap(
+    ax: plt.Axes,
+    eta_values: np.ndarray,
+    lambda_m_values: np.ndarray,
+    z_values: np.ndarray,
+    *,
+    title: str,
+) -> None:
+    mesh = ax.pcolormesh(
+        log_edges(eta_values),
+        log_edges(lambda_m_values),
+        z_values,
+        shading="auto",
+    )
+    for eta in RESONANCE_ETAS:
+        ax.axvline(eta, color="white", linestyle="--", linewidth=1.0, alpha=0.85)
+        ax.axvline(eta, color="black", linestyle="--", linewidth=0.45, alpha=0.65)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlabel(r"$\eta=\alpha M/m_\phi$")
+    ax.set_ylabel(r"$\lambda_m$")
+    ax.set_title(title)
+    return mesh
+
+
+def save_combined_ratio_figure(
+    ratio_payloads: list[tuple[float, np.ndarray, np.ndarray, np.ndarray]],
+) -> None:
+    PAPER_DIR.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(2, 2, figsize=(10.0, 8.0), constrained_layout=True, sharex=True, sharey=True)
+    meshes = []
+    for ax, payload in zip(axes.flat, ratio_payloads):
+        v, eta_values, lambda_m_values, log10_ratio_grid = payload
+        mesh = draw_ratio_heatmap(
+            ax,
+            eta_values,
+            lambda_m_values,
+            log10_ratio_grid,
+            title=rf"$v={v:g}$",
+        )
+        meshes.append(mesh)
+    cbar = fig.colorbar(meshes[-1], ax=axes)
+    cbar.set_label("log10(S_full / S_standard)")
+    fig.savefig(FIG5_COMBINED_PDF)
+    plt.close(fig)
+
+    for path, payload in zip(FIG5_PANEL_PDFS, ratio_payloads):
+        v, eta_values, lambda_m_values, log10_ratio_grid = payload
+        fig, ax = plt.subplots(figsize=(7.0, 5.2), constrained_layout=True)
+        mesh = draw_ratio_heatmap(
+            ax,
+            eta_values,
+            lambda_m_values,
+            log10_ratio_grid,
+            title=rf"$v={v:g}$",
+        )
+        fig.colorbar(mesh, ax=ax, label="log10(S_full / S_standard)")
+        fig.savefig(path)
+        plt.close(fig)
 
 
 def format_point(row: dict[str, float]) -> str:
@@ -211,6 +275,7 @@ def main() -> None:
     kappa_over_m_values = np.logspace(-3.0, 0.0, args.n)
     csv_dir = REPO_ROOT / "data" / "checks"
     figure_dir = REPO_ROOT / "figures" / "checks"
+    ratio_payloads: list[tuple[float, np.ndarray, np.ndarray, np.ndarray]] = []
 
     for v in VELOCITIES:
         tag = velocity_tag(v)
@@ -235,6 +300,7 @@ def main() -> None:
             label="log10(S_full / S_standard)",
             title=f"Full over standard enhancement at v = {v:g}",
         )
+        ratio_payloads.append((v, eta_values.copy(), lambda_m_values.copy(), log10_ratio_grid.copy()))
         save_heatmap(
             denominator_path,
             eta_values,
@@ -257,6 +323,11 @@ def main() -> None:
         print(f"wrote {denominator_path}")
         print(f"wrote {sstandard_path}")
         print_summary(v, rows)
+
+    save_combined_ratio_figure(ratio_payloads)
+    print(f"wrote {FIG5_COMBINED_PDF}")
+    for path in FIG5_PANEL_PDFS:
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

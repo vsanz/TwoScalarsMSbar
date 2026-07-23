@@ -1,0 +1,23 @@
+pilot: true
+gstar_mode_production: 'table'
+sqrt_gstar_table: '/Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/data/external/geff_heff_Borsanyi.dat'
+use_table_heff_for_yeq: true
+gstar_table_rows: 551
+gstar_table_columns: 3
+gstar_temperature_min: 1e-05
+gstar_temperature_max: 1000000.0
+production_uses_constant90: false
+table_summary_columns: ['T[GeV]', 'sqrt(gstar)', 'heff']
+x_initial: 1.0
+x_final: 100000.0
+x_final_convergence: 1000000.0
+n_x_average: 48
+n_x_average_convergence: 64
+n_y_nodes: 8
+n_y_nodes_convergence: 10
+max_alpha_standard_conv_rel: 0.016657018149634974
+max_alpha_full_conv_rel: 0.016504728707864087
+max_re_u_standard_conv_rel: 0.016663478088916977
+max_re_u_full_conv_rel: 0.016549190430200686
+max_im_u_standard_conv_rel: 0.01766130675473814
+max_im_u_full_conv_rel: 0.015989949960937725

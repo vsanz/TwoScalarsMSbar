@@ -53,7 +53,7 @@ S_full(v) = S_standard(v) / |1 + u(mu) G_MSbar(0; E)|^2.
 The imaginary part of the contact coupling is matched to the tree-level annihilation rate with
 
 ```text
-(sigma v_rel)_tree = 2 (-Im u).
+(sigma v_rel)_tree = 4 (-Im u).
 ```
 
 The real part of `u(mu)` is controlled mainly by the heavy quartic `lambda_h` in the scans used for the relic-rescue phenomenology.
@@ -129,4 +129,3 @@ rho_crit_over_h2 = 1.05375e-5 GeV cm^-3.
 ## Resonance Caveats
 
 Near Sommerfeld resonances the late-time enhancement can keep changing the relic abundance at large `x`. Scan scripts include convergence checks in `x_final`; for precision results, compare at least `x_final = 1e4, 1e5, 1e6`.
-

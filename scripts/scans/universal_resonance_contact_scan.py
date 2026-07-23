@@ -45,7 +45,8 @@ from simp.boltzmann import solve_boltzmann_from_sigma_grid
 from simp.gstar import load_sqrt_gstar_table
 from simp.parameters import ModelParams
 from simp.sommerfeld import G_MSbar_zero_E, contact_coupling_u_msbar, solve_sommerfeld_yukawa
-from simp.universal import model_params_from_alpha, sigma_canonical_geV2
+from simp.tree_level import sigma_ann_v_tree
+from simp.universal import model_params_from_alpha
 from simp.universal_kernels import build_long_distance_thermal_cache, full_sigma_grids_from_u_values
 
 DATA_DIR = REPO_ROOT / "data" / "phenomenology"
@@ -55,22 +56,32 @@ DEFAULT_GSTAR_TABLE = REPO_ROOT / "data" / "external" / "geff_heff_Borsanyi.dat"
 VELOCITY_CSV = DATA_DIR / "universal_resonance_velocity.csv"
 RELIC_CSV = DATA_DIR / "universal_resonance_relic.csv"
 OVERLAY_CSV = DATA_DIR / "universal_resonance_scalar_overlay.csv"
+MATCHED_OVERLAY_CSV = DATA_DIR / "universal_resonance_scalar_matched_overlay.csv"
 SUMMARY_TXT = DATA_DIR / "universal_resonance_summary.txt"
+REPORT_TXT = DATA_DIR / "universal_resonance_report.txt"
+MATCHED_SUMMARY_TXT = DATA_DIR / "universal_resonance_scalar_matched_overlay_summary.txt"
 
 VELOCITY_PDF = PAPER_DIR / "universal_resonance_contact_velocity.pdf"
 VELOCITY_PNG = PAPER_DIR / "universal_resonance_contact_velocity.png"
 IMU_PDF = PAPER_DIR / "universal_resonance_contact_imu.pdf"
 RELIC_PDF = PAPER_DIR / "universal_resonance_relic.pdf"
 RELIC_PNG = PAPER_DIR / "universal_resonance_relic.png"
+SCALAR_MAP_PDF = PAPER_DIR / "universal_resonance_scalar_projection.pdf"
+SCALAR_MAP_PNG = PAPER_DIR / "universal_resonance_scalar_projection.png"
+MATCHED_OVERLAY_PDF = PAPER_DIR / "universal_resonance_scalar_matched_overlay.pdf"
 
 PANEL_LETTERS = "abcdefghijklmnopqrstuvwxyz"
 ETA3 = 9.0 * math.pi**2 / 6.0
 TARGET_RHO = 1.0e-2
-VELOCITIES = (0.2, 1.0e-2, 1.0e-3, 1.0e-4)
+VELOCITIES = (0.2, 1.0e-3, 1.0e-4)
 COMPANION_UHAT_IM_VALUES = (1.0e-3, 1.0e-2, 1.0e-1)
 OVERLAY_GK_VALUES = (0.2, 0.5, 1.0)
 OVERLAY_RHO_COUNT = 100
-FIXED_UHAT_IM = 1.0e-2
+REFERENCE_BENCHMARK_M = 1000.0
+TARGET_OMEGA_H2 = 0.12
+MATCHED_UHAT_IM_TARGET = 4.42e-4
+MATCHED_LAMBDA_H = 1.0
+MATCHED_LAMBDA_3 = 0.0
 
 
 @dataclass(frozen=True)
@@ -117,7 +128,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--M", type=float, default=1000.0)
     parser.add_argument("--rho", type=float, default=TARGET_RHO)
     parser.add_argument("--mu", type=float, default=1000.0)
-    parser.add_argument("--sigma-v-tree-input", type=float, default=sigma_canonical_geV2())
     parser.add_argument("--gstar-s-fallback", type=float, default=90.0)
     parser.add_argument("--x-initial", type=float, default=1.0)
     parser.add_argument("--x-final", type=float, default=1.0e5)
@@ -194,6 +204,133 @@ def choose_two_slope_norm(values: np.ndarray) -> TwoSlopeNorm:
         return TwoSlopeNorm(vcenter=0.0, vmin=-1.0, vmax=1.0)
     vmax = max(abs(float(np.nanmin(finite))), abs(float(np.nanmax(finite))), 1.0e-12)
     return TwoSlopeNorm(vcenter=0.0, vmin=-vmax, vmax=vmax)
+
+
+def tree_baseline_params(mass: float) -> ModelParams:
+    return ModelParams(
+        M=float(mass),
+        mphi=1.0,
+        kappa=0.0,
+        lambda_h=0.0,
+        lambda_m=0.0,
+        lambda_3=0.0,
+        mu=float(mass),
+    )
+
+
+def tree_omega_h2_for_sigma(
+    sigma_v_tree: float,
+    *,
+    x_initial: float,
+    x_final: float,
+    n_x_average: int,
+    sqrt_gstar_table: Path,
+    use_table_heff_for_yeq: bool,
+    gstar_s_fallback: float,
+    rtol: float,
+    atol: float,
+) -> float:
+    x_grid = np.logspace(np.log10(x_initial), np.log10(x_final), n_x_average)
+    sigma_grid = np.full_like(x_grid, sigma_v_tree, dtype=float)
+    result = solve_boltzmann_from_sigma_grid(
+        tree_baseline_params(REFERENCE_BENCHMARK_M),
+        x_grid,
+        sigma_grid,
+        gstar_mode="table",
+        sqrt_gstar_table=sqrt_gstar_table,
+        gstar_s=float(gstar_s_fallback),
+        use_table_heff_for_yeq=use_table_heff_for_yeq,
+        rtol=rtol,
+        atol=atol,
+    )
+    return float(result["omega_h2"])
+
+
+def calibrate_fixed_uhat_im(
+    *,
+    x_initial: float,
+    x_final: float,
+    n_x_average: int,
+    sqrt_gstar_table: Path,
+    use_table_heff_for_yeq: bool,
+    gstar_s_fallback: float,
+    rtol: float,
+    atol: float,
+) -> tuple[float, float]:
+    sigma_low = 1.0e-12
+    sigma_high = 1.0e-6
+    omega_low = tree_omega_h2_for_sigma(
+        sigma_low,
+        x_initial=x_initial,
+        x_final=x_final,
+        n_x_average=n_x_average,
+        sqrt_gstar_table=sqrt_gstar_table,
+        use_table_heff_for_yeq=use_table_heff_for_yeq,
+        gstar_s_fallback=gstar_s_fallback,
+        rtol=rtol,
+        atol=atol,
+    )
+    omega_high = tree_omega_h2_for_sigma(
+        sigma_high,
+        x_initial=x_initial,
+        x_final=x_final,
+        n_x_average=n_x_average,
+        sqrt_gstar_table=sqrt_gstar_table,
+        use_table_heff_for_yeq=use_table_heff_for_yeq,
+        gstar_s_fallback=gstar_s_fallback,
+        rtol=rtol,
+        atol=atol,
+    )
+    while omega_low < TARGET_OMEGA_H2:
+        sigma_low *= 0.5
+        omega_low = tree_omega_h2_for_sigma(
+            sigma_low,
+            x_initial=x_initial,
+            x_final=x_final,
+            n_x_average=n_x_average,
+            sqrt_gstar_table=sqrt_gstar_table,
+            use_table_heff_for_yeq=use_table_heff_for_yeq,
+            gstar_s_fallback=gstar_s_fallback,
+            rtol=rtol,
+            atol=atol,
+        )
+    while omega_high > TARGET_OMEGA_H2:
+        sigma_high *= 2.0
+        omega_high = tree_omega_h2_for_sigma(
+            sigma_high,
+            x_initial=x_initial,
+            x_final=x_final,
+            n_x_average=n_x_average,
+            sqrt_gstar_table=sqrt_gstar_table,
+            use_table_heff_for_yeq=use_table_heff_for_yeq,
+            gstar_s_fallback=gstar_s_fallback,
+            rtol=rtol,
+            atol=atol,
+        )
+
+    sigma_mid = math.nan
+    omega_mid = math.nan
+    for _ in range(64):
+        sigma_mid = math.sqrt(sigma_low * sigma_high)
+        omega_mid = tree_omega_h2_for_sigma(
+            sigma_mid,
+            x_initial=x_initial,
+            x_final=x_final,
+            n_x_average=n_x_average,
+            sqrt_gstar_table=sqrt_gstar_table,
+            use_table_heff_for_yeq=use_table_heff_for_yeq,
+            gstar_s_fallback=gstar_s_fallback,
+            rtol=rtol,
+            atol=atol,
+        )
+        if abs(omega_mid / TARGET_OMEGA_H2 - 1.0) < 2.0e-3:
+            break
+        if omega_mid > TARGET_OMEGA_H2:
+            sigma_low = sigma_mid
+        else:
+            sigma_high = sigma_mid
+
+    return REFERENCE_BENCHMARK_M**2 * 0.25 * float(sigma_mid), float(omega_mid)
 
 
 def contour_if_present(ax: plt.Axes, x: np.ndarray, y: np.ndarray, z: np.ndarray, *, levels: list[float], **kwargs):
@@ -284,6 +421,105 @@ def build_scalar_overlay(args: argparse.Namespace) -> list[dict[str, float | boo
     return rows
 
 
+def matched_scalar_params(gk: float, rho: float, lambda_m: float) -> ModelParams:
+    return ModelParams(
+        M=REFERENCE_BENCHMARK_M,
+        mphi=float(rho * REFERENCE_BENCHMARK_M),
+        kappa=float(gk * REFERENCE_BENCHMARK_M),
+        lambda_h=MATCHED_LAMBDA_H,
+        lambda_m=float(lambda_m),
+        lambda_3=MATCHED_LAMBDA_3,
+        mu=REFERENCE_BENCHMARK_M,
+    )
+
+
+def exact_sigma_quadratic_coefficients(gk: float, rho: float) -> tuple[float, float, float]:
+    sigma_minus = sigma_ann_v_tree(matched_scalar_params(gk, rho, -1.0))
+    sigma_zero = sigma_ann_v_tree(matched_scalar_params(gk, rho, 0.0))
+    sigma_plus = sigma_ann_v_tree(matched_scalar_params(gk, rho, 1.0))
+    c_coeff = float(sigma_zero)
+    a_coeff = 0.5 * float(sigma_plus + sigma_minus) - c_coeff
+    b_coeff = 0.5 * float(sigma_plus - sigma_minus)
+    return float(a_coeff), float(b_coeff), float(c_coeff)
+
+
+def solve_matched_lambda_m_branches(gk: float, rho: float, uhat_im_target: float) -> list[tuple[int, float]]:
+    target_sigma = 4.0 * float(uhat_im_target) / (REFERENCE_BENCHMARK_M**2)
+    a_coeff, b_coeff, c_coeff = exact_sigma_quadratic_coefficients(gk, rho)
+    discriminant = b_coeff**2 - 4.0 * a_coeff * (c_coeff - target_sigma)
+    if discriminant < -1.0e-18:
+        return []
+    discriminant = max(discriminant, 0.0)
+    sqrt_disc = math.sqrt(discriminant)
+    denom = 2.0 * a_coeff
+    if abs(denom) < 1.0e-18:
+        return []
+    roots = sorted([(-b_coeff - sqrt_disc) / denom, (-b_coeff + sqrt_disc) / denom])
+    branches: list[tuple[int, float]] = []
+    if roots:
+        branches.append((-1, float(roots[0])))
+    if len(roots) > 1 and not math.isclose(roots[1], roots[0], rel_tol=0.0, abs_tol=1.0e-14):
+        branches.append((+1, float(roots[1])))
+    return branches
+
+
+def build_matched_scalar_overlay() -> list[dict[str, float | bool | str | int]]:
+    rows: list[dict[str, float | bool | str | int]] = []
+    for gk in OVERLAY_GK_VALUES:
+        alpha = gk**2 / (4.0 * math.pi)
+        for delta in delta_grid(production_stage().delta_count):
+            rho = alpha / (ETA3 * (1.0 + float(delta)))
+            branches = solve_matched_lambda_m_branches(float(gk), float(rho), MATCHED_UHAT_IM_TARGET)
+            if not branches:
+                rows.append(
+                    {
+                        "gk": float(gk),
+                        "rho": float(rho),
+                        "delta": float(delta),
+                        "lambda_m": math.nan,
+                        "alpha": float(alpha),
+                        "uhat_re": math.nan,
+                        "uhat_im": float(MATCHED_UHAT_IM_TARGET),
+                        "branch_sign": 0,
+                        "perturbative_flag": False,
+                        "stability_flag": MATCHED_LAMBDA_H > 0.0,
+                        "kept_for_overlay": False,
+                        "discard_reason": "no_real_branch",
+                    }
+                )
+                continue
+            for branch_sign, lambda_m in branches:
+                params = matched_scalar_params(float(gk), float(rho), float(lambda_m))
+                u_value = contact_coupling_u_msbar(params)
+                uhat_re = float((REFERENCE_BENCHMARK_M**2) * u_value.real)
+                uhat_im = float((REFERENCE_BENCHMARK_M**2) * (-u_value.imag))
+                perturbative_flag = bool(abs(lambda_m) <= 4.0 * math.pi and abs(MATCHED_LAMBDA_H) <= 4.0 * math.pi)
+                stability_flag = bool(MATCHED_LAMBDA_H > 0.0)
+                kept = bool(perturbative_flag and stability_flag and np.isfinite(uhat_re))
+                discard_reason = ""
+                if not perturbative_flag:
+                    discard_reason = "nonperturbative_lambda_m"
+                elif not stability_flag:
+                    discard_reason = "stability_failed"
+                rows.append(
+                    {
+                        "gk": float(gk),
+                        "rho": float(rho),
+                        "delta": float(delta),
+                        "lambda_m": float(lambda_m),
+                        "alpha": float(alpha),
+                        "uhat_re": uhat_re,
+                        "uhat_im": uhat_im,
+                        "branch_sign": int(branch_sign),
+                        "perturbative_flag": perturbative_flag,
+                        "stability_flag": stability_flag,
+                        "kept_for_overlay": kept,
+                        "discard_reason": discard_reason,
+                    }
+                )
+    return rows
+
+
 def save_csv(path: Path, rows: list[dict[str, object]]) -> None:
     if not rows:
         return
@@ -294,10 +530,14 @@ def save_csv(path: Path, rows: list[dict[str, object]]) -> None:
         writer.writerows(rows)
 
 
-def compute_velocity_maps(args: argparse.Namespace, overlay_rows: list[dict[str, float | bool]]) -> dict[str, object]:
+def compute_velocity_maps(
+    args: argparse.Namespace,
+    *,
+    fixed_uhat_im: float,
+) -> dict[str, object]:
     delta_values = velocity_delta_grid()
     uhat_re_values = velocity_uhat_re_grid()
-    uhat_im = FIXED_UHAT_IM
+    uhat_im = float(fixed_uhat_im)
     rows: list[dict[str, object]] = []
     ratio_grids: dict[float, np.ndarray] = {
         velocity: np.full((uhat_re_values.size, delta_values.size), np.nan, dtype=float)
@@ -342,7 +582,6 @@ def compute_velocity_maps(args: argparse.Namespace, overlay_rows: list[dict[str,
         "uhat_im": uhat_im,
         "ratio_grids": ratio_grids,
         "rows": rows,
-        "overlay_rows": overlay_rows,
     }
 
 
@@ -411,7 +650,7 @@ def _relic_delta_payload(task: dict[str, object]) -> dict[str, object]:
         y_max=float(task["y_max"]),
         n_y_nodes=int(task["n_y_nodes"]),
     )
-    sigma_standard = float(task["sigma_v_tree_input"]) * cache.standard_reduced_sigma_grid
+    sigma_standard = float(task["sigma_v_tree"]) * cache.standard_reduced_sigma_grid
     standard_result = solve_boltzmann_from_sigma_grid(
         params,
         x_grid,
@@ -425,7 +664,7 @@ def _relic_delta_payload(task: dict[str, object]) -> dict[str, object]:
     )
     uhat_re_values = np.asarray(task["uhat_re_values"], dtype=float)
     u_values = u_from_hats(M, uhat_re_values, float(task["uhat_im"]))
-    sigma_full = full_sigma_grids_from_u_values(cache, u_values, float(task["sigma_v_tree_input"]))
+    sigma_full = full_sigma_grids_from_u_values(cache, u_values, float(task["sigma_v_tree"]))
     omega_full = np.full(uhat_re_values.shape, np.nan, dtype=float)
     failures = 0
     for i, sigma_grid in enumerate(sigma_full):
@@ -454,7 +693,14 @@ def _relic_delta_payload(task: dict[str, object]) -> dict[str, object]:
     }
 
 
-def run_relic_stage(stage: RelicStage, args: argparse.Namespace, use_table_heff: bool) -> dict[str, object]:
+def run_relic_stage(
+    stage: RelicStage,
+    args: argparse.Namespace,
+    use_table_heff: bool,
+    *,
+    fixed_uhat_im: float,
+    tree_sigma_v: float,
+) -> dict[str, object]:
     delta_values = delta_grid(stage.delta_count)
     uhat_re_values = relic_uhat_re_grid(stage.uhat_re_count)
     tasks = [
@@ -464,8 +710,8 @@ def run_relic_stage(stage: RelicStage, args: argparse.Namespace, use_table_heff:
             "rho": float(args.rho),
             "mu": float(args.mu),
             "uhat_re_values": uhat_re_values,
-            "uhat_im": float(FIXED_UHAT_IM),
-            "sigma_v_tree_input": float(args.sigma_v_tree_input),
+            "uhat_im": float(fixed_uhat_im),
+            "sigma_v_tree": float(tree_sigma_v),
             "sqrt_gstar_table": str(args.sqrt_gstar_table),
             "use_table_heff_for_yeq": bool(use_table_heff),
             "gstar_s_fallback": float(args.gstar_s_fallback),
@@ -519,9 +765,9 @@ def run_relic_stage(stage: RelicStage, args: argparse.Namespace, use_table_heff:
                     "eta": eta,
                     "alpha": alpha,
                     "uhat_re": float(uhat_re),
-                    "uhat_im": float(FIXED_UHAT_IM),
+                    "uhat_im": float(fixed_uhat_im),
                     "Re_u": float(uhat_re / (args.M**2)),
-                    "minus_Im_u": float(FIXED_UHAT_IM / (args.M**2)),
+                    "minus_Im_u": float(fixed_uhat_im / (args.M**2)),
                     "omega_standard": omega_std,
                     "omega_full": omega_full,
                     "Omegafull_over_Omegastandard": ratio,
@@ -609,12 +855,19 @@ def draw_overlay(ax: plt.Axes, curves: dict[float, list[dict[str, float | bool]]
         )
 
 
-def plot_velocity_maps(result: dict[str, object], args: argparse.Namespace) -> None:
+def scalar_projection_curves(rows: list[dict[str, float | bool]]) -> dict[float, list[dict[str, float | bool]]]:
+    curves: dict[float, list[dict[str, float | bool]]] = {}
+    for gk in OVERLAY_GK_VALUES:
+        subset = [row for row in rows if math.isclose(float(row["gk"]), float(gk), abs_tol=1.0e-14)]
+        curves[float(gk)] = sorted(subset, key=lambda row: float(row["rho"]))
+    return curves
+
+
+def plot_velocity_maps(result: dict[str, object]) -> None:
     configure_matplotlib()
     PAPER_DIR.mkdir(parents=True, exist_ok=True)
     delta_values = np.asarray(result["delta_values"], dtype=float)
     uhat_re_values = np.asarray(result["uhat_re_values"], dtype=float)
-    curves = overlay_curves(result["overlay_rows"])
     all_log = np.concatenate(
         [
             np.log10(np.asarray(result["ratio_grids"][velocity], dtype=float))
@@ -622,9 +875,9 @@ def plot_velocity_maps(result: dict[str, object], args: argparse.Namespace) -> N
         ]
     )
     norm = choose_two_slope_norm(all_log)
-    fig, axes = plt.subplots(2, 2, figsize=(10.0, 8.4), constrained_layout=True)
+    fig, axes = plt.subplots(1, 3, figsize=(13.0, 4.2), constrained_layout=True)
     mesh = None
-    for panel_index, (ax, velocity) in enumerate(zip(axes.flat, VELOCITIES)):
+    for panel_index, (ax, velocity) in enumerate(zip(np.ravel(axes), VELOCITIES)):
         log_ratio = np.log10(np.asarray(result["ratio_grids"][velocity], dtype=float))
         mesh = ax.pcolormesh(
             delta_values,
@@ -637,12 +890,10 @@ def plot_velocity_maps(result: dict[str, object], args: argparse.Namespace) -> N
         contour_if_present(ax, delta_values, uhat_re_values, log_ratio, levels=[0.0], colors="black", linewidths=0.9, alpha=0.75)
         ax.axhline(0.0, color="white", linewidth=1.0, alpha=0.9)
         ax.axvline(0.0, color="white", linewidth=1.0, alpha=0.9)
-        draw_overlay(ax, curves)
         ax.set_title(rf"({PANEL_LETTERS[panel_index]}) $v={velocity:g}$")
         ax.set_xlabel(r"$\delta=\eta/\eta_3-1$")
         ax.set_ylabel(r"$\hat u_{\rm re}=M^2\,{\rm Re}\,u$")
-    axes[0, 0].legend(handles=overlay_legend_handles(), loc="lower left", frameon=True, framealpha=0.93, edgecolor="0.82")
-    fig.colorbar(mesh, ax=axes.ravel().tolist(), label=r"$\log_{10}(S_{\rm full}/S_{\rm standard})$")
+    fig.colorbar(mesh, ax=np.ravel(axes).tolist(), label=r"$\log_{10}(S_{\rm full}/S_{\rm standard})$")
     fig.savefig(VELOCITY_PDF, bbox_inches="tight")
     fig.savefig(VELOCITY_PNG, dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -683,7 +934,7 @@ def plot_imu_companion(result: dict[str, object]) -> None:
     plt.close(fig)
 
 
-def plot_relic_map(result: dict[str, object], overlay_rows: list[dict[str, float | bool]]) -> None:
+def plot_relic_map(result: dict[str, object]) -> None:
     configure_matplotlib()
     PAPER_DIR.mkdir(parents=True, exist_ok=True)
     delta_values = np.asarray(result["delta_values"], dtype=float)
@@ -693,7 +944,6 @@ def plot_relic_map(result: dict[str, object], overlay_rows: list[dict[str, float
     ratio_grid = omega_full_grid / omega_standard[None, :]
     log_ratio = np.log10(ratio_grid)
     norm = choose_two_slope_norm(log_ratio)
-    curves = overlay_curves(overlay_rows)
 
     fig, ax = plt.subplots(figsize=(7.8, 5.8), constrained_layout=True)
     mesh = ax.pcolormesh(
@@ -726,22 +976,347 @@ def plot_relic_map(result: dict[str, object], overlay_rows: list[dict[str, float
     )
     ax.axhline(0.0, color="white", linewidth=1.0, alpha=0.9)
     ax.axvline(0.0, color="white", linewidth=1.0, alpha=0.9)
-    draw_overlay(ax, curves)
     ax.set_xlabel(r"$\delta=\eta/\eta_3-1$")
     ax.set_ylabel(r"$\hat u_{\rm re}=M^2\,{\rm Re}\,u$")
     ax.set_title(r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
-    legend_handles = overlay_legend_handles()
+    legend_handles: list[Line2D] = []
     if full_contour is not None:
         legend_handles.append(Line2D([0], [0], color="black", linewidth=1.5, label=r"$\Omega_{\rm full} h^2=0.12$"))
     if standard_contour is not None:
         legend_handles.append(
             Line2D([0], [0], color="0.45", linewidth=1.3, linestyle="--", label=r"$\Omega_{\rm standard} h^2=0.12$")
         )
-    ax.legend(handles=legend_handles, loc="upper right", frameon=True, framealpha=0.93, edgecolor="0.82")
+    if legend_handles:
+        ax.legend(handles=legend_handles, loc="upper right", frameon=True, framealpha=0.93, edgecolor="0.82")
     fig.colorbar(mesh, ax=ax, label=r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
     fig.savefig(RELIC_PDF, bbox_inches="tight")
     fig.savefig(RELIC_PNG, dpi=220, bbox_inches="tight")
     plt.close(fig)
+
+
+def plot_scalar_projection(rows: list[dict[str, float | bool]], *, fixed_uhat_im: float) -> None:
+    configure_matplotlib()
+    PAPER_DIR.mkdir(parents=True, exist_ok=True)
+    curves = scalar_projection_curves(rows)
+    colors = {0.2: "#E07A5F", 0.5: "#3D405B", 1.0: "#2A9D8F"}
+    linestyles = {0.2: "solid", 0.5: (0, (6, 2.2)), 1.0: (0, (2, 1.6))}
+    markers = {0.2: "o", 0.5: "s", 1.0: "^"}
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.6), constrained_layout=True)
+    for panel_index, ax in enumerate(np.ravel(axes)):
+        for gk, curve in curves.items():
+            alpha_vals = np.array([float(row["alpha"]) for row in curve], dtype=float)
+            marker_idx = overlay_marker_indices(np.array([float(row["rho"]) for row in curve], dtype=float))
+            y_vals = (
+                np.array([float(row["uhat_re"]) for row in curve], dtype=float)
+                if panel_index == 0
+                else np.array([float(row["uhat_im"]) for row in curve], dtype=float)
+            )
+            ax.plot(alpha_vals, y_vals, color="black", linewidth=3.5, alpha=0.95, zorder=3)
+            ax.plot(
+                alpha_vals,
+                y_vals,
+                color=colors[gk],
+                linewidth=2.2,
+                linestyle=linestyles[gk],
+                marker=markers[gk],
+                markersize=4.3,
+                markerfacecolor="white",
+                markeredgewidth=0.8,
+                markevery=marker_idx,
+                zorder=4,
+                label=rf"$g_\kappa={gk:g}$",
+            )
+        ax.set_xscale("log")
+        ax.grid(True, which="major", color="0.65", linewidth=0.6, alpha=0.18)
+        ax.grid(False, which="minor")
+        ax.set_xlabel(r"$\alpha$")
+        ax.set_title(
+            rf"({PANEL_LETTERS[panel_index]}) "
+            + (r"$M^2\,{\rm Re}\,u$ projection" if panel_index == 0 else r"$M^2(-{\rm Im}\,u)$ projection"),
+            loc="left",
+        )
+    axes[0].set_ylabel(r"$\hat u_{\rm re}=M^2\,{\rm Re}\,u$")
+    axes[0].axhline(0.0, color="0.2", linewidth=0.9, alpha=0.75)
+    axes[1].set_ylabel(r"$\hat u_{\rm im}=M^2(-{\rm Im}\,u)$")
+    axes[1].axhline(float(fixed_uhat_im), color="0.45", linewidth=1.2, linestyle="--", alpha=0.9)
+    axes[1].text(
+        0.03,
+        0.94,
+        rf"fixed-slice value: $\hat u_{{\rm im}}={fixed_uhat_im:.3g}$",
+        transform=axes[1].transAxes,
+        ha="left",
+        va="top",
+        fontsize=9,
+        bbox={"facecolor": "white", "edgecolor": "0.85", "alpha": 0.92, "pad": 2.5},
+    )
+    axes[0].legend(
+        handles=overlay_legend_handles(),
+        title=r"projection only" + "\n" + r"$\lambda_h=1,\ M=1\,{\rm TeV}$",
+        loc="best",
+        frameon=True,
+        framealpha=0.93,
+        edgecolor="0.82",
+    )
+    fig.savefig(SCALAR_MAP_PDF, bbox_inches="tight")
+    fig.savefig(SCALAR_MAP_PNG, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def matched_overlay_legend_handles() -> list[Line2D]:
+    colors = {0.2: "#E07A5F", 0.5: "#3D405B", 1.0: "#2A9D8F"}
+    handles = [
+        Line2D([0], [0], color=colors[gk], linewidth=2.2, label=rf"$g_\kappa={gk:g}$")
+        for gk in OVERLAY_GK_VALUES
+    ]
+    handles.extend(
+        [
+            Line2D([0], [0], color="black", linewidth=2.0, linestyle="-", label="upper branch"),
+            Line2D([0], [0], color="black", linewidth=2.0, linestyle="--", label="lower branch"),
+        ]
+    )
+    return handles
+
+
+def plot_matched_scalar_overlay(
+    relic_result: dict[str, object],
+    matched_rows: list[dict[str, float | bool | str | int]],
+) -> None:
+    configure_matplotlib()
+    PAPER_DIR.mkdir(parents=True, exist_ok=True)
+    delta_values = np.asarray(relic_result["delta_values"], dtype=float)
+    uhat_re_values = np.asarray(relic_result["uhat_re_values"], dtype=float)
+    omega_standard = np.asarray(relic_result["omega_standard"], dtype=float)
+    omega_full_grid = np.asarray(relic_result["omega_full_grid"], dtype=float)
+    ratio_grid = omega_full_grid / omega_standard[None, :]
+    log_ratio = np.log10(ratio_grid)
+    norm = choose_two_slope_norm(log_ratio)
+    colors = {0.2: "#E07A5F", 0.5: "#3D405B", 1.0: "#2A9D8F"}
+    line_styles = {-1: "--", +1: "-"}
+
+    fig, ax = plt.subplots(figsize=(7.8, 5.8), constrained_layout=True)
+    mesh = ax.pcolormesh(
+        delta_values,
+        uhat_re_values,
+        log_ratio,
+        shading="auto",
+        cmap="coolwarm",
+        norm=norm,
+    )
+    contour_if_present(
+        ax,
+        delta_values,
+        uhat_re_values,
+        omega_full_grid,
+        levels=[TARGET_OMEGA_H2],
+        colors="black",
+        linewidths=1.5,
+    )
+    contour_if_present(
+        ax,
+        delta_values,
+        uhat_re_values,
+        np.repeat(omega_standard[None, :], uhat_re_values.size, axis=0),
+        levels=[TARGET_OMEGA_H2],
+        colors="0.45",
+        linewidths=1.3,
+        linestyles="--",
+    )
+    for gk in OVERLAY_GK_VALUES:
+        for branch_sign in (-1, +1):
+            curve = [
+                row for row in matched_rows
+                if bool(row["kept_for_overlay"])
+                and math.isclose(float(row["gk"]), float(gk), abs_tol=1.0e-14)
+                and int(row["branch_sign"]) == branch_sign
+            ]
+            curve = sorted(curve, key=lambda row: float(row["delta"]))
+            if not curve:
+                continue
+            ax.plot(
+                np.array([float(row["delta"]) for row in curve], dtype=float),
+                np.array([float(row["uhat_re"]) for row in curve], dtype=float),
+                color="black",
+                linewidth=3.5,
+                alpha=0.95,
+                zorder=4,
+            )
+            ax.plot(
+                np.array([float(row["delta"]) for row in curve], dtype=float),
+                np.array([float(row["uhat_re"]) for row in curve], dtype=float),
+                color=colors[gk],
+                linewidth=2.2,
+                linestyle=line_styles[branch_sign],
+                zorder=5,
+            )
+    ax.axhline(0.0, color="white", linewidth=1.0, alpha=0.9)
+    ax.axvline(0.0, color="white", linewidth=1.0, alpha=0.9)
+    ax.set_xlabel(r"$\delta=\eta/\eta_3-1$")
+    ax.set_ylabel(r"$\hat u_{\rm re}=M^2\,{\rm Re}\,u$")
+    ax.set_title(r"matched scalar overlay on fixed-$\hat u_{\rm im}$ relic slice")
+    ax.legend(handles=matched_overlay_legend_handles(), loc="upper right", frameon=True, framealpha=0.93, edgecolor="0.82")
+    fig.colorbar(mesh, ax=ax, label=r"$\log_{10}(\Omega_{\rm full}/\Omega_{\rm standard})$")
+    fig.savefig(MATCHED_OVERLAY_PDF, bbox_inches="tight")
+    plt.close(fig)
+
+
+def summarize_matched_overlay(
+    matched_rows: list[dict[str, float | bool | str | int]],
+    relic_result: dict[str, object],
+    old_overlay_rows: list[dict[str, float | bool]],
+) -> str:
+    kept = [row for row in matched_rows if bool(row["kept_for_overlay"])]
+    discarded = [row for row in matched_rows if not bool(row["kept_for_overlay"]) and int(row["branch_sign"]) != 0]
+    no_branch = [row for row in matched_rows if int(row["branch_sign"]) == 0]
+    delta_values = np.asarray(relic_result["delta_values"], dtype=float)
+    uhat_re_values = np.asarray(relic_result["uhat_re_values"], dtype=float)
+    omega_standard = np.asarray(relic_result["omega_standard"], dtype=float)
+    omega_full_grid = np.asarray(relic_result["omega_full_grid"], dtype=float)
+    ratio_grid = omega_full_grid / omega_standard[None, :]
+    sizeable_count = 0
+    max_abs_log_ratio = 0.0
+    for row in kept:
+        delta_index = int(np.argmin(np.abs(delta_values - float(row["delta"]))))
+        uhat_index = int(np.argmin(np.abs(uhat_re_values - float(row["uhat_re"]))))
+        ratio = float(ratio_grid[uhat_index, delta_index])
+        if ratio > 0.0 and math.isfinite(ratio):
+            abs_log_ratio = abs(math.log10(ratio))
+            max_abs_log_ratio = max(max_abs_log_ratio, abs_log_ratio)
+            if abs_log_ratio >= 0.1:
+                sizeable_count += 1
+    lines = [
+        "Matched scalar overlay summary\n",
+        "==============================\n\n",
+        "1. Why the old lambda_m=1 points did not lie on the fixed slice\n",
+        "---------------------------------------------------------------\n",
+        f"The target slice is uhat_im = {MATCHED_UHAT_IM_TARGET:.6e}. The old lambda_m=1 benchmark projection produced uhat_im values that vary strongly with gk and rho and are generically far from that target, so those points are not members of the fixed-u_hat_im universal heatmap.\n",
+    ]
+    for gk in OVERLAY_GK_VALUES:
+        subset = [row for row in old_overlay_rows if math.isclose(float(row["gk"]), float(gk), abs_tol=1.0e-14)]
+        if subset:
+            uhat_vals = np.array([float(row["uhat_im"]) for row in subset], dtype=float)
+            lines.append(
+                f"gk={gk:g}: old lambda_m=1 projection had uhat_im in [{float(np.min(uhat_vals)):.6e}, {float(np.max(uhat_vals)):.6e}]\n"
+            )
+    lines.extend(
+        [
+            "\n",
+            "2. Perturbativity and branch structure\n",
+            "--------------------------------------\n",
+            f"Kept matched points for overlay: {len(kept)}\n",
+            f"Discarded matched branch points: {len(discarded)}\n",
+            f"Delta values with no real matched branch: {len(no_branch)}\n",
+        ]
+    )
+    for gk in OVERLAY_GK_VALUES:
+        subset = [row for row in matched_rows if math.isclose(float(row["gk"]), float(gk), abs_tol=1.0e-14)]
+        kept_subset = [row for row in subset if bool(row["kept_for_overlay"])]
+        discarded_subset = [row for row in subset if not bool(row["kept_for_overlay"]) and int(row["branch_sign"]) != 0]
+        no_branch_subset = [row for row in subset if int(row["branch_sign"]) == 0]
+        lines.append(
+            f"gk={gk:g}: kept={len(kept_subset)}, discarded_nonpert_or_unstable={len(discarded_subset)}, no_real_branch={len(no_branch_subset)}\n"
+        )
+        if kept_subset:
+            lambda_vals = np.array([float(row["lambda_m"]) for row in kept_subset], dtype=float)
+            lines.append(
+                f"  kept lambda_m range = [{float(np.min(lambda_vals)):.6e}, {float(np.max(lambda_vals)):.6e}]\n"
+            )
+    lines.extend(
+        [
+            "\n",
+            "3. Passage through sizeable Omega_full/Omega_standard shifts\n",
+            "-----------------------------------------------------------\n",
+            f"Kept matched points with |log10(Omega_full/Omega_standard)| >= 0.1: {sizeable_count}\n",
+            f"Maximum |log10(Omega_full/Omega_standard)| sampled along kept matched curves: {max_abs_log_ratio:.6e}\n",
+            (
+                "The matched scalar curves do pass through regions with sizeable fixed-slice relic shifts.\n"
+                if sizeable_count > 0
+                else "The matched scalar curves do not pass through regions with sizeable fixed-slice relic shifts in the scanned window.\n"
+            ),
+        ]
+    )
+    text = "".join(lines)
+    MATCHED_SUMMARY_TXT.write_text(text, encoding="utf-8")
+    return text
+
+
+def evaluate_scalar_trajectories(
+    rows: list[dict[str, float | bool]],
+    args: argparse.Namespace,
+    use_table_heff: bool,
+    *,
+    stage: RelicStage,
+    fixed_uhat_im: float,
+) -> list[dict[str, float | bool]]:
+    evaluated: list[dict[str, float | bool]] = []
+    x_grid = np.logspace(np.log10(float(args.x_initial)), np.log10(float(args.x_final)), int(stage.n_x_average))
+    for row in rows:
+        if not bool(row["in_window"]):
+            continue
+        alpha = float(row["alpha"])
+        rho = float(row["rho"])
+        uhat_re = float(row["uhat_re"])
+        uhat_im = float(row["uhat_im"])
+        tree_sigma_v = 4.0 * uhat_im / (float(args.M) ** 2)
+        params = model_params_from_alpha(float(args.M), float(rho * args.M), alpha, mu=float(args.mu))
+        cache = build_long_distance_thermal_cache(
+            params,
+            x_grid,
+            y_max=float(stage.y_max),
+            n_y_nodes=int(stage.n_y_nodes),
+        )
+        sigma_standard_grid = tree_sigma_v * cache.standard_reduced_sigma_grid
+        standard_result = solve_boltzmann_from_sigma_grid(
+            params,
+            x_grid,
+            sigma_standard_grid,
+            gstar_mode="table",
+            sqrt_gstar_table=str(args.sqrt_gstar_table),
+            gstar_s=float(args.gstar_s_fallback),
+            use_table_heff_for_yeq=bool(use_table_heff),
+            rtol=float(stage.rtol),
+            atol=float(stage.atol),
+        )
+        sigma_full_grid = full_sigma_grids_from_u_values(
+            cache,
+            np.array([u_from_hats(float(args.M), uhat_re, uhat_im)], dtype=complex),
+            tree_sigma_v,
+        )[0]
+        full_result = solve_boltzmann_from_sigma_grid(
+            params,
+            x_grid,
+            sigma_full_grid,
+            gstar_mode="table",
+            sqrt_gstar_table=str(args.sqrt_gstar_table),
+            gstar_s=float(args.gstar_s_fallback),
+            use_table_heff_for_yeq=bool(use_table_heff),
+            rtol=float(stage.rtol),
+            atol=float(stage.atol),
+        )
+        omega_standard = float(standard_result["omega_h2"])
+        omega_full = float(full_result["omega_h2"])
+        ratio = omega_full / omega_standard if omega_standard > 0.0 else math.nan
+        near_full_contour = abs(omega_full / TARGET_OMEGA_H2 - 1.0) <= 0.25 if omega_full > 0.0 else False
+        in_interesting_region = bool(
+            bool(row["in_window"])
+            and (
+                near_full_contour
+                or (ratio > 0.0 and abs(math.log10(ratio)) >= 0.1)
+            )
+        )
+        evaluated.append(
+            {
+                **row,
+                "omega_standard_actual": omega_standard,
+                "omega_full_actual": omega_full,
+                "ratio_actual": ratio,
+                "near_full_contour": near_full_contour,
+                "in_interesting_region": in_interesting_region,
+                "on_fixed_uhat_im_slice": abs(uhat_im / fixed_uhat_im - 1.0) <= 0.05 if fixed_uhat_im > 0.0 else False,
+            }
+        )
+
+    return evaluated
 
 
 def summarize(
@@ -752,9 +1327,29 @@ def summarize(
     production_result: dict[str, object] | None,
     overlay_rows: list[dict[str, float | bool]],
     use_table_heff: bool,
+    *,
+    fixed_uhat_im: float,
+    reference_tree_omega_h2: float,
+    tree_sigma_v: float,
+    scalar_eval: list[dict[str, float | bool]],
 ) -> str:
     lines: list[str] = []
     alpha_res = alpha_from_delta(float(args.rho), 0.0)
+    final_relic = production_result if production_result is not None else pilot_result
+    omega_standard = np.asarray(final_relic["omega_standard"], dtype=float)
+    omega_full_grid = np.asarray(final_relic["omega_full_grid"], dtype=float)
+    ratio_grid = omega_full_grid / omega_standard[None, :]
+    finite_ratio = ratio_grid[np.isfinite(ratio_grid) & (ratio_grid > 0.0)]
+    standard_roots = find_level_roots(np.asarray(final_relic["delta_values"], dtype=float), omega_standard, TARGET_OMEGA_H2)
+    full_roots: list[float] = []
+    for row in omega_full_grid:
+        full_roots.extend(find_level_roots(np.asarray(final_relic["delta_values"], dtype=float), row, TARGET_OMEGA_H2))
+    contour_shift = math.nan
+    if standard_roots and full_roots:
+        contour_shift = max(min(abs(full_root - std_root) for std_root in standard_roots) for full_root in full_roots)
+    interesting_points = [row for row in scalar_eval if bool(row["in_interesting_region"])]
+    fixed_slice_matches = [row for row in interesting_points if bool(row["on_fixed_uhat_im_slice"])]
+
     lines.extend(
         [
             "Universal local resonance contact scan summary\n",
@@ -765,9 +1360,10 @@ def summarize(
             f"mu = {args.mu:.8e} GeV\n",
             f"eta3 = 9*pi^2/6 = {ETA3:.8e}\n",
             f"alpha(delta=0) = rho * eta3 = {alpha_res:.8e}\n",
-            f"fixed uhat_im = M^2(-Im_u) = {FIXED_UHAT_IM:.8e}\n",
-            f"fixed -Im_u = {FIXED_UHAT_IM / (args.M**2):.8e} GeV^-2\n",
-            f"sigma_v_tree_input = {args.sigma_v_tree_input:.8e} GeV^-2\n",
+            f"calibrated fixed uhat_im = M^2(-Im_u) = {fixed_uhat_im:.8e}\n",
+            f"calibrated fixed -Im_u = {fixed_uhat_im / (REFERENCE_BENCHMARK_M**2):.8e} GeV^-2 at M=1 TeV\n",
+            f"derived tree-level sigma_ann v_rel = -4 Im_u = {tree_sigma_v:.8e} GeV^-2\n",
+            f"reference Omega_tree h^2 = {reference_tree_omega_h2:.8e}\n",
             f"Borsanyi table = {args.sqrt_gstar_table}\n",
             f"use_table_heff_for_yeq = {use_table_heff}\n\n",
         ]
@@ -792,50 +1388,38 @@ def summarize(
         )
     lines.append("\n")
 
-    lines.extend(
-        [
-            "Relic pilot runtime gate\n",
-            f"  pilot grid = {pilot_result['stage'].delta_count} delta x {pilot_result['stage'].uhat_re_count} uhat_re\n",
-            f"  pilot elapsed time = {pilot_result['elapsed_seconds']:.2f} s\n",
-            f"  runtime per Boltzmann point = {pilot_result['seconds_per_point']:.4f} s\n",
-        ]
-    )
-    prod_stage = production_stage()
-    estimated_total = pilot_result["seconds_per_point"] * prod_stage.delta_count * (1 + prod_stage.uhat_re_count)
-    lines.append(f"  estimated production runtime = {estimated_total / 60.0:.2f} min\n")
-    lines.append(f"  pilot judged physically useful = {pilot_result['pilot_useful']}\n\n")
+    if math.isfinite(float(pilot_result["elapsed_seconds"])):
+        lines.extend(
+            [
+                "Relic pilot runtime gate\n",
+                f"  pilot grid = {pilot_result['stage'].delta_count} delta x {pilot_result['stage'].uhat_re_count} uhat_re\n",
+                f"  pilot elapsed time = {pilot_result['elapsed_seconds']:.2f} s\n",
+                f"  runtime per Boltzmann point = {pilot_result['seconds_per_point']:.4f} s\n",
+            ]
+        )
+        prod_stage = production_stage()
+        estimated_total = pilot_result["seconds_per_point"] * prod_stage.delta_count * (1 + prod_stage.uhat_re_count)
+        lines.append(f"  estimated production runtime = {estimated_total / 60.0:.2f} min\n")
+        lines.append(f"  pilot judged physically useful = {pilot_result['pilot_useful']}\n\n")
 
-    final_relic = production_result if production_result is not None else pilot_result
-    omega_standard = np.asarray(final_relic["omega_standard"], dtype=float)
-    omega_full_grid = np.asarray(final_relic["omega_full_grid"], dtype=float)
-    ratio_grid = omega_full_grid / omega_standard[None, :]
-    finite_ratio = ratio_grid[np.isfinite(ratio_grid) & (ratio_grid > 0.0)]
     lines.append("Part C: relic-density resonance map\n")
     lines.append(
         f"  Omega_full/Omega_standard in [{np.nanmin(finite_ratio):.8e}, {np.nanmax(finite_ratio):.8e}]\n"
     )
-    standard_roots = find_level_roots(np.asarray(final_relic["delta_values"], dtype=float), omega_standard, 0.12)
-    full_roots: list[float] = []
-    for row in omega_full_grid:
-        full_roots.extend(find_level_roots(np.asarray(final_relic["delta_values"], dtype=float), row, 0.12))
     both_exist = bool(standard_roots) and bool(full_roots)
-    displacement_visible = False
-    max_sep = 0.0
-    if both_exist:
-        nearest = [min(abs(root - sroot) for sroot in standard_roots) for root in full_roots]
-        max_sep = max(nearest) if nearest else 0.0
-        displacement_visible = max_sep >= 0.003
     lines.append(f"  Omega_standard h^2 = 0.12 contour exists: {bool(standard_roots)}\n")
     lines.append(f"  Omega_full h^2 = 0.12 contour exists: {bool(full_roots)}\n")
     lines.append(f"  both contours exist: {both_exist}\n")
-    lines.append(f"  contour displacement visible: {displacement_visible}\n")
     if both_exist:
-        lines.append(f"  max nearest contour shift in delta = {max_sep:.6f}\n")
+        lines.append(f"  max nearest contour shift in delta = {contour_shift:.6f}\n")
+    else:
+        lines.append("  max nearest contour shift in delta = not available inside the scanned window\n")
     lines.append("\n")
 
-    lines.append("Part D: scalar overlay\n")
+    lines.append("Part D: scalar projection\n")
     in_window = [row for row in overlay_rows if bool(row["in_window"])]
-    lines.append(f"  in-window overlay points: {len(in_window)} / {len(overlay_rows)}\n")
+    lines.append("  This projection figure is not a fixed-u_hat_im slice of the universal relic map.\n")
+    lines.append(f"  in-window projection points: {len(in_window)} / {len(overlay_rows)}\n")
     for gk in OVERLAY_GK_VALUES:
         subset = [row for row in in_window if math.isclose(float(row["gk"]), float(gk), abs_tol=1.0e-14)]
         if not subset:
@@ -850,32 +1434,33 @@ def summarize(
             f"uhat_im in [{np.nanmin(uhat_im_vals):.8e}, {np.nanmax(uhat_im_vals):.8e}]\n"
         )
 
-    interesting = False
-    if production_result is not None:
-        delta_axis = np.asarray(production_result["delta_values"], dtype=float)
-        uhat_axis = np.asarray(production_result["uhat_re_values"], dtype=float)
-        relic_log = np.log10(np.asarray(production_result["omega_full_grid"], dtype=float) / omega_standard[None, :])
-        lowv_log = np.log10(np.asarray(velocity_result["ratio_grids"][1.0e-4], dtype=float))
-        vel_delta = np.asarray(velocity_result["delta_values"], dtype=float)
-        vel_uhat = np.asarray(velocity_result["uhat_re_values"], dtype=float)
-        for row in in_window:
-            i_relic = int(np.argmin(np.abs(uhat_axis - float(row["uhat_re"]))))
-            j_relic = int(np.argmin(np.abs(delta_axis - float(row["delta"]))))
-            i_vel = int(np.argmin(np.abs(vel_uhat - float(row["uhat_re"]))))
-            j_vel = int(np.argmin(np.abs(vel_delta - float(row["delta"]))))
-            if abs(float(relic_log[i_relic, j_relic])) >= 0.05 or abs(float(lowv_log[i_vel, j_vel])) >= 0.1:
-                interesting = True
-                break
-    lines.append(f"  lambda_h=1 scalar trajectory intersects an interesting contact-resummed region: {interesting}\n\n")
+    lines.append("Part E: actual scalar trajectories with their own uhat_im\n")
+    lines.append(f"  evaluated scalar points: {len(scalar_eval)}\n")
+    lines.append(f"  interesting points after using actual uhat_im: {len(interesting_points)}\n")
+    lines.append(f"  of those, points within 5% of the fixed uhat_im slice: {len(fixed_slice_matches)}\n")
+    lines.append(
+        "  lambda_h=1 scalar trajectories intersect the phenomenologically interesting universal region once actual uhat_im is accounted for: "
+        f"{bool(interesting_points)}\n\n"
+    )
 
     lines.append("Interpretation\n")
-    lines.append("  The resonance maps are expressed directly in the universal variables alpha, Re_u and Im_u before specialising to the scalar model.\n")
-    lines.append("  The appendix Im_u scan shows that Im_u does affect the resummed enhancement, but the lambda_h=1 scalar overlay varies mostly in uhat_re over the plotted window.\n")
-    lines.append("  This is why the scalar mapping can look more sensitive to Re_u even though the denominator depends on both parts of u through |1 + u G|^2.\n")
+    lines.append("  The universal heatmaps are fixed-u_hat_im slices and should not be read as the colour of the scalar projection curves.\n")
+    lines.append("  The separate scalar figure is therefore labelled as a projection into universal parameter space.\n")
+    if interesting_points:
+        best = min(interesting_points, key=lambda row: abs(float(row["omega_full_actual"]) / TARGET_OMEGA_H2 - 1.0))
+        lines.append(
+            f"  The closest interesting scalar point has gk={float(best['gk']):.3g}, rho={float(best['rho']):.4g}, "
+            f"delta={float(best['delta']):+.5f}, uhat_re={float(best['uhat_re']):+.6e}, "
+            f"uhat_im={float(best['uhat_im']):.6e}, Omega_full={float(best['omega_full_actual']):.6e}, "
+            f"Omega_full/Omega_standard={float(best['ratio_actual']):.6e}.\n"
+        )
+    else:
+        lines.append("  No lambda_h=1 trajectory point simultaneously enters the displayed window and remains phenomenologically interesting after using its actual uhat_im.\n")
 
     text = "".join(lines)
     SUMMARY_TXT.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_TXT.write_text(text, encoding="utf-8")
+    REPORT_TXT.write_text(text, encoding="utf-8")
     return text
 
 
@@ -887,14 +1472,29 @@ def main() -> None:
         raise FileNotFoundError(f"sqrt(gstar) table not found: {args.sqrt_gstar_table}")
 
     use_table_heff = auto_use_table_heff(args)
+    calibration_stage = production_stage() if not args.pilot_only else pilot_stage()
+    fixed_uhat_im, reference_tree_omega_h2 = calibrate_fixed_uhat_im(
+        x_initial=float(args.x_initial),
+        x_final=float(args.x_final),
+        n_x_average=calibration_stage.n_x_average,
+        sqrt_gstar_table=args.sqrt_gstar_table,
+        use_table_heff_for_yeq=use_table_heff,
+        gstar_s_fallback=float(args.gstar_s_fallback),
+        rtol=calibration_stage.rtol,
+        atol=calibration_stage.atol,
+    )
+    tree_sigma_v = 4.0 * fixed_uhat_im / (REFERENCE_BENCHMARK_M**2)
     overlay_rows = build_scalar_overlay(args)
+    matched_overlay_rows = build_matched_scalar_overlay()
 
-    velocity_result = compute_velocity_maps(args, overlay_rows)
+    velocity_result = compute_velocity_maps(args, fixed_uhat_im=fixed_uhat_im)
     imu_result = compute_imu_companion(args)
     save_csv(OVERLAY_CSV, overlay_rows)
+    save_csv(MATCHED_OVERLAY_CSV, matched_overlay_rows)
     save_csv(VELOCITY_CSV, velocity_result["rows"] + imu_result["rows"])
-    plot_velocity_maps(velocity_result, args)
+    plot_velocity_maps(velocity_result)
     plot_imu_companion(imu_result)
+    plot_scalar_projection(overlay_rows, fixed_uhat_im=fixed_uhat_im)
 
     pilot_result: dict[str, object]
     production_result: dict[str, object] | None = None
@@ -911,20 +1511,72 @@ def main() -> None:
             "omega_full_grid": np.empty((0, 0), dtype=float),
         }
     else:
-        pilot_result = run_relic_stage(pilot_stage(), args, use_table_heff)
+        pilot_result = run_relic_stage(
+            pilot_stage(),
+            args,
+            use_table_heff,
+            fixed_uhat_im=fixed_uhat_im,
+            tree_sigma_v=tree_sigma_v,
+        )
         if args.pilot_only:
             save_csv(RELIC_CSV, pilot_result["rows"])
-            summarize(args, velocity_result, imu_result, pilot_result, None, overlay_rows, use_table_heff)
+            scalar_eval = evaluate_scalar_trajectories(
+                overlay_rows,
+                args,
+                use_table_heff,
+                stage=pilot_stage(),
+                fixed_uhat_im=fixed_uhat_im,
+            )
+            summarize(
+                args,
+                velocity_result,
+                imu_result,
+                pilot_result,
+                None,
+                overlay_rows,
+                use_table_heff,
+                fixed_uhat_im=fixed_uhat_im,
+                reference_tree_omega_h2=reference_tree_omega_h2,
+                tree_sigma_v=tree_sigma_v,
+                scalar_eval=scalar_eval,
+            )
             return
 
     if args.production_only or bool(pilot_result["pilot_useful"]):
-        production_result = run_relic_stage(production_stage(), args, use_table_heff)
+        production_result = run_relic_stage(
+            production_stage(),
+            args,
+            use_table_heff,
+            fixed_uhat_im=fixed_uhat_im,
+            tree_sigma_v=tree_sigma_v,
+        )
         save_csv(RELIC_CSV, production_result["rows"])
-        plot_relic_map(production_result, overlay_rows)
+        plot_relic_map(production_result)
+        plot_matched_scalar_overlay(production_result, matched_overlay_rows)
+        summarize_matched_overlay(matched_overlay_rows, production_result, overlay_rows)
     else:
         save_csv(RELIC_CSV, pilot_result["rows"])
 
-    summarize(args, velocity_result, imu_result, pilot_result, production_result, overlay_rows, use_table_heff)
+    scalar_eval = evaluate_scalar_trajectories(
+        overlay_rows,
+        args,
+        use_table_heff,
+        stage=production_stage() if production_result is not None else pilot_stage(),
+        fixed_uhat_im=fixed_uhat_im,
+    )
+    summarize(
+        args,
+        velocity_result,
+        imu_result,
+        pilot_result,
+        production_result,
+        overlay_rows,
+        use_table_heff,
+        fixed_uhat_im=fixed_uhat_im,
+        reference_tree_omega_h2=reference_tree_omega_h2,
+        tree_sigma_v=tree_sigma_v,
+        scalar_eval=scalar_eval,
+    )
 
 
 if __name__ == "__main__":

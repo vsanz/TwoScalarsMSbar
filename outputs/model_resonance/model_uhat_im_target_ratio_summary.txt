@@ -1,0 +1,28 @@
+Model uhat_im target-ratio full scan summary
+===========================================
+
+eta3_num = 14.34258934
+Grid: 61 mass-ratio points x 4 lambda_h curves x 3 delta slices = 732 points
+Production Boltzmann settings: x_final=1.0e+08, n_x=81, n_y=8, rtol=1.0e-06, atol=1.0e-12
+Valid displayed points = 732 / 732
+Invalid or masked points = 0
+Minimum ratio = 1.05246999 at delta=-0.02, lambda_h=1, M/mphi=300.00000000
+Maximum ratio = 5.33332278 at delta=+0.00, lambda_h=4, M/mphi=30.00000000
+All displayed points pass perturbativity, stability, unique-root, and convergence checks.
+
+Refinement checks
+-----------------
+delta0_lambda4_smallest_mass: delta=+0.00, lambda_h=4, M/mphi=30.00000000, ratio=5.33332278
+  double_thermal_x: delta_std=2.13590247e-05, delta_full=2.26265172e-06, delta_ratio=2.36221809e-05
+  larger_velocity_nodes: delta_std=3.51812226e-03, delta_full=3.37016548e-05, delta_ratio=3.53937197e-03
+  tight_ode: delta_std=1.76652863e-05, delta_full=3.13535474e-06, delta_ratio=2.08010085e-05
+  max_variation=3.53937197e-03
+largest_ratio: delta=+0.00, lambda_h=4, M/mphi=30.00000000, ratio=5.33332278
+  double_thermal_x: delta_std=2.13590247e-05, delta_full=2.26265172e-06, delta_ratio=2.36221809e-05
+  larger_velocity_nodes: delta_std=3.51812226e-03, delta_full=3.37016548e-05, delta_ratio=3.53937197e-03
+  tight_ode: delta_std=1.76652863e-05, delta_full=3.13535474e-06, delta_ratio=2.08010085e-05
+  max_variation=3.53937197e-03
+maximum refinement variation = 3.53937197e-03
+CSV output: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/model_resonance/model_uhat_im_target_ratio_full.csv
+Figure output: /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/model_uhat_im_target_ratio.pdf
+Maximum refinement variation recorded = 3.53937197e-03

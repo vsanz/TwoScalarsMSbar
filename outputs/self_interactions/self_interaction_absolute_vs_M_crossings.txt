@@ -1,0 +1,45 @@
+SIDM-band crossing intervals at v=1e-4
+===================================
+
+M=75 GeV
+  enters 0.1--1 cm^2/g: True
+  intervals in M/m_phi: [79.9018, 139.446], [255, 300]
+  maximum sigma/M = 1.29912313e+00 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=100 GeV
+  enters 0.1--1 cm^2/g: True
+  intervals in M/m_phi: [30, 123.455]
+  maximum sigma/M = 5.48067572e-01 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=150 GeV
+  enters 0.1--1 cm^2/g: True
+  intervals in M/m_phi: [30, 90.6696]
+  maximum sigma/M = 1.62390392e-01 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=200 GeV
+  enters 0.1--1 cm^2/g: False
+  intervals in M/m_phi: none
+  maximum sigma/M = 6.85084465e-02 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=300 GeV
+  enters 0.1--1 cm^2/g: False
+  intervals in M/m_phi: none
+  maximum sigma/M = 2.02987990e-02 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=500 GeV
+  enters 0.1--1 cm^2/g: False
+  intervals in M/m_phi: none
+  maximum sigma/M = 4.38454057e-03 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+
+M=1000 GeV
+  enters 0.1--1 cm^2/g: False
+  intervals in M/m_phi: none
+  maximum sigma/M = 5.48067572e-04 at M/m_phi=30
+  U_el at maximum = 9.98367263e-01
+

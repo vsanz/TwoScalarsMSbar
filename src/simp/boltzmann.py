@@ -283,6 +283,9 @@ def solve_boltzmann_from_sigma_grid(
     Y0 = _Yeq(x_initial, gstar_s_of_T(params.M / x_initial))
     logY0 = np.log(max(Y0, 1.0e-300))
     solution = None
+    selected_method = ""
+    selected_rtol = rtol
+    selected_atol = atol
     last_message = ""
     for method_name, rtol_value, atol_value in (
         ("Radau", rtol, atol),
@@ -303,6 +306,9 @@ def solve_boltzmann_from_sigma_grid(
         )
         if candidate.success:
             solution = candidate
+            selected_method = method_name
+            selected_rtol = rtol_value
+            selected_atol = atol_value
             break
         last_message = candidate.message
     if solution is None:
@@ -315,6 +321,10 @@ def solve_boltzmann_from_sigma_grid(
     Yeq_grid = np.array([_Yeq(float(x), float(gs)) for x, gs in zip(x_vals, gstar_s_vals)], dtype=float)
     sigma_v_out = np.array([interpolated_sigma_v(np.log(float(x))) for x in x_vals], dtype=float)
     sqrt_gstar_vals = np.array([sqrt_gstar_of_T(float(T)) for T in temperatures], dtype=float)
+    coefficient = prefactor_constant * sqrt_gstar_vals * sigma_v_out / x_vals
+    safe_Y = np.maximum(Y, 1.0e-300)
+    dlogY_dlogx = -coefficient * (Y - (Yeq_grid**2 / safe_Y))
+    gamma_ann_over_H = coefficient * Y
 
     Y_infinity = max(float(Y[-1]), 0.0)
     omega_h2 = float(params.M * S0 * Y_infinity / RHO_CRIT_OVER_H2)
@@ -327,10 +337,15 @@ def solve_boltzmann_from_sigma_grid(
         "sigma_v_thermal": sigma_v_out,
         "sqrt_gstar": sqrt_gstar_vals,
         "gstar_s_yeq": gstar_s_vals,
+        "dlogY_dlogx": dlogY_dlogx,
+        "gamma_ann_over_H": gamma_ann_over_H,
         "Y_infinity": Y_infinity,
         "omega_h2": omega_h2,
         "gstar_mode": gstar_mode,
         "sqrt_gstar_table": "" if table is None else str(table.path),
+        "ode_method": selected_method,
+        "ode_rtol": float(selected_rtol),
+        "ode_atol": float(selected_atol),
     }
 
 

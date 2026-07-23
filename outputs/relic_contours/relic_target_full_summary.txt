@@ -1,0 +1,26 @@
+Full relic-target contour summary
+================================
+
+Root bracket range in uhat_im: [1.0e-08, 1.0e+00]
+Target relic abundance: Omega h^2 = 0.120
+Production solver settings: x_final=1.0e+08, n_x=81, n_y=8, rtol=1.0e-06, atol=1.0e-12
+
+Alpha scan
+  points: 70
+  standard roots bracketed/solved: 70/70
+  full roots bracketed/solved: 70/70
+
+Re_u scan
+  points: 229
+  standard roots bracketed/solved: 229/229
+  full roots bracketed/solved: 229/229
+
+Main Re_u result
+----------------
+minimum ratio = 0.82653581 at uhat_re = -10.75000000
+maximum ratio = 2.56506924 at uhat_re = 20.00000000
+ratio=1 crossing near uhat_re = 0.00021745
+benchmark ratio at uhat_re = 0.53255289 is 1.02875878
+failed_or_marginal_roots = 0
+maximum numerical variation under refinement = 0.00311559
+validation details written to /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/relic_contours/relic_target_vs_re_u_validation.csv
