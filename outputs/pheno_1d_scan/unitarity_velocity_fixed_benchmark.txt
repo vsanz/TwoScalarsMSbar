@@ -1,0 +1,36 @@
+Fixed-benchmark unitarity comparison
+====================================
+
+The plot uses one saved benchmark with no alpha scan and no parameter retuning:
+M = 1000.000000 GeV
+mphi = 10.000000 GeV
+alpha = 0.143425893366558
+kappa = 1342.513661658504816 GeV
+lambda_h = 0.100000000000000
+lambda_m = 1.000000000000000
+lambda_3 = 0.000000000000000
+mu = 1000.000000000000000 GeV
+The alpha value is taken directly from benchmark.yaml and is held fixed while only v=p/M is varied.
+
+Validation of the plotted velocity range
+---------------------------------------
+v=1.0e-04: R_naive(base)=8.37857599e-02, R_naive(tight)=8.38108582e-02, R_full(base)=5.12427873e-02, R_full(tight)=5.13312345e-02, R_full(long)=5.13312345e-02, naive_tight_rel=2.99552780e-04, full_tight_rel=1.72604161e-03, full_long_rel=7.21666504e-10, status=ok
+v=5.0e-05: R_naive(base)=1.67490834e-01, R_naive(tight)=1.67565779e-01, R_full(base)=4.95242886e-02, R_full(tight)=4.98300400e-02, R_full(long)=4.98300399e-02, naive_tight_rel=4.47453090e-04, full_tight_rel=6.17376528e-03, full_long_rel=1.43063883e-09, status=ok
+v=3.0e-05: R_naive(base)=2.79050640e-01, R_naive(tight)=2.79158421e-01, R_full(base)=3.71572610e-02, R_full(tight)=3.76318795e-02, R_full(long)=3.76318794e-02, naive_tight_rel=3.86238974e-04, full_tight_rel=1.27732364e-02, full_long_rel=1.91825356e-09, status=ok
+v=2.0e-05: R_naive(base)=4.18376686e-01, R_naive(tight)=4.18422276e-01, R_full(base)=2.68035243e-02, R_full(tight)=2.73630145e-02, R_full(long)=2.73630145e-02, naive_tight_rel=1.08969709e-04, full_tight_rel=2.08737555e-02, full_long_rel=2.25263819e-09, status=ok
+v=1.0e-05: R_naive(base)=8.26755326e-01, R_naive(tight)=8.33598934e-01, R_full(base)=1.38891135e-02, R_full(tight)=1.45082557e-02, R_full(long)=1.45082557e-02, naive_tight_rel=8.27766974e-03, full_tight_rel=4.45775168e-02, full_long_rel=2.78634571e-09, status=ok
+v=8.0e-06: R_naive(base)=1.00909322e+00, R_naive(tight)=1.03906436e+00, R_full(base)=1.10729872e-02, R_full(tight)=1.16972480e-02, R_full(long)=1.16972480e-02, naive_tight_rel=2.97010592e-02, full_tight_rel=5.63769112e-02, full_long_rel=2.92135693e-09, status=unreliable
+v=7.0e-06: R_naive(base)=1.11815177e+00, R_naive(tight)=1.18471245e+00, R_full(base)=9.64424712e-03, R_full(tight)=1.02694246e-02, R_full(long)=1.02694246e-02, naive_tight_rel=5.95274165e-02, full_tight_rel=6.48238745e-02, full_long_rel=2.94744407e-09, status=unreliable
+v=5.0e-06: R_naive(base)=1.26407783e+00, R_naive(tight)=1.64326293e+00, R_full(base)=6.75452217e-03, R_full(tight)=7.37612489e-03, R_full(long)=7.37612487e-03, naive_tight_rel=2.99969740e-01, full_tight_rel=9.20276379e-02, full_long_rel=2.97349878e-09, status=unreliable
+
+Conservative plotted floor: v_min = 1.0e-05
+The range is truncated once the base and tighter solver variants cease to agree at the 5% level.
+
+Normalization checks
+--------------------
+Conventions used in both panels: v_rel = 2 v and (sigma_ann v_rel)_unit = 4 pi / (M^2 v).
+max R_full = 5.344120161265e-02 at v = 7.407243927294e-05
+max R_naive = 8.267553264443e-01 at v = 1.000000000000e-05
+max S-matrix reconstruction relative mismatch = 3.741451592987e-13
+max sampled tight/base change in R_full = 4.457751678216e-02
+unitarity tolerance for R_full <= 1: 1.0e-08

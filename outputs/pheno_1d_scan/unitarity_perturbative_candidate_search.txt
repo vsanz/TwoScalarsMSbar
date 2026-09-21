@@ -1,0 +1,31 @@
+Perturbative scalar-model unitarity-candidate search
+====================================================
+
+Requirements: lambda_h, lambda_m in [0.3, 4 pi], both positive; coupling ratio <= 3; R_naive > 1.02 and R_full < 0.98 at a sampled velocity in [1e-5, 1e-3].
+Scanned points: 3872
+Candidates: 624
+
+1. M=1000 GeV, mphi=10 GeV, alpha=0.1434670370, kappa=1342.706207 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=109.850036, R_full,max=0.038309, crossing v=1.0e-03
+2. M=1000 GeV, mphi=10 GeV, alpha=0.1433806779, kappa=1342.302029 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=87.738910, R_full,max=0.038094, crossing v=1.0e-03
+3. M=1000 GeV, mphi=10 GeV, alpha=0.1434670370, kappa=1342.706207 GeV, lambda_h=10, lambda_m=10, R_naive,max=63.711048, R_full,max=0.034061, crossing v=3.0e-04
+4. M=1000 GeV, mphi=10 GeV, alpha=0.1433806779, kappa=1342.302029 GeV, lambda_h=10, lambda_m=10, R_naive,max=50.890204, R_full,max=0.033848, crossing v=3.0e-04
+5. M=1000 GeV, mphi=10 GeV, alpha=0.1435533960, kappa=1343.110263 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=37.641723, R_full,max=0.038525, crossing v=1.0e-03
+6. M=1000 GeV, mphi=5 GeV, alpha=0.0717335185, kappa=949.436664 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=35.977784, R_full,max=0.083583, crossing v=3.0e-04
+7. M=1000 GeV, mphi=5 GeV, alpha=0.0716903390, kappa=949.150867 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=35.148212, R_full,max=0.083209, crossing v=3.0e-04
+8. M=1000 GeV, mphi=10 GeV, alpha=0.1432943189, kappa=1341.897730 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=32.831149, R_full,max=0.037882, crossing v=1.0e-03
+9. M=1000 GeV, mphi=10 GeV, alpha=0.1436397551, kappa=1343.514197 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=23.152125, R_full,max=0.038743, crossing v=1.0e-03
+10. M=1000 GeV, mphi=10 GeV, alpha=0.1432079599, kappa=1341.493309 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=22.857536, R_full,max=0.037673, crossing v=1.0e-03
+11. M=1000 GeV, mphi=5 GeV, alpha=0.0717766980, kappa=949.722375 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=22.759129, R_full,max=0.083958, crossing v=3.0e-04
+12. M=1000 GeV, mphi=5 GeV, alpha=0.0717335185, kappa=949.436664 GeV, lambda_h=10, lambda_m=10, R_naive,max=21.888469, R_full,max=0.068155, crossing v=1.0e-04
+13. M=1000 GeV, mphi=10 GeV, alpha=0.1435533960, kappa=1343.110263 GeV, lambda_h=10, lambda_m=10, R_naive,max=21.830144, R_full,max=0.034276, crossing v=3.0e-04
+14. M=1000 GeV, mphi=5 GeV, alpha=0.0716471594, kappa=948.864985 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=21.763456, R_full,max=0.082836, crossing v=3.0e-04
+15. M=1000 GeV, mphi=5 GeV, alpha=0.0716903390, kappa=949.150867 GeV, lambda_h=10, lambda_m=10, R_naive,max=21.384328, R_full,max=0.067845, crossing v=1.0e-04
+16. M=1000 GeV, mphi=10 GeV, alpha=0.1432943189, kappa=1341.897730 GeV, lambda_h=10, lambda_m=10, R_naive,max=19.043881, R_full,max=0.033638, crossing v=3.0e-04
+17. M=1000 GeV, mphi=10 GeV, alpha=0.1434670370, kappa=1342.706207 GeV, lambda_h=6, lambda_m=6, R_naive,max=16.702745, R_full,max=0.022046, crossing v=1.0e-04
+18. M=1000 GeV, mphi=10 GeV, alpha=0.1437261141, kappa=1343.918010 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=15.929239, R_full,max=0.038963, crossing v=1.0e-03
+19. M=1000 GeV, mphi=10 GeV, alpha=0.1431216008, kappa=1341.088766 GeV, lambda_h=12.5664, lambda_m=12.5664, R_naive,max=15.709096, R_full,max=0.037465, crossing v=1.0e-03
+20. M=1000 GeV, mphi=5 GeV, alpha=0.0717766980, kappa=949.722375 GeV, lambda_h=10, lambda_m=10, R_naive,max=13.846028, R_full,max=0.068465, crossing v=1.0e-04
+
+Best-ranked candidate tight-solver check
+v=1.0e-03: R_naive=1.34093942 -> 1.34099112, R_full=0.03830857 -> 0.03830738
+relative changes: naive=3.856e-05, full=3.102e-05

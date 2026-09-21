@@ -1,0 +1,47 @@
+Fixed-u benchmark unitarity figure v2
+====================================
+
+Resonance-definition table
+--------------------------
+The plotted benchmark uses the actual maximum of S_full(alpha, v_ref) from a dense alpha scan with local refinement.
+Here D = 1 + u G_MSbar and the alpha scan keeps Re_u and Im_u fixed.
+v_ref=1.0e-05: alpha_peak(S_full)=0.144003916573, alpha_min|D|^2=0.144004161885, alpha_ReD0=0.144003661885, alpha_peak_tight=0.143991749906, |delta alpha_peak|=1.216667e-05, status=reliable
+v_ref=1.0e-06: alpha_peak(S_full)=0.144117121607, alpha_min|D|^2=0.144117467440, alpha_ReD0=0.144116800774, alpha_peak_tight=nan, |delta alpha_peak|=inf, status=unreliable
+v_ref=1.0e-07: alpha_peak(S_full)=0.143717134107, alpha_min|D|^2=0.144517134107, alpha_ReD0=0.144517134107, alpha_peak_tight=nan, |delta alpha_peak|=inf, status=unreliable
+v_ref=1.0e-08: alpha_peak(S_full)=0.143717134107, alpha_min|D|^2=0.143717134107, alpha_ReD0=0.143717134107, alpha_peak_tight=nan, |delta alpha_peak|=inf, status=unreliable
+
+Chosen plotted benchmark: alpha_full,peak(v_ref=1e-5) = 0.144003916573
+Reason: this is the smallest reference velocity at which the extracted S_full peak remains stable under the tighter solver check.
+The v_ref=1e-6 peak moves appreciably when x_min and x_max are changed, so it is not promoted to the benchmark definition.
+
+Low-velocity convergence test at the chosen fixed-u benchmark
+-----------------------------------------------------------
+The curve was checked with tighter ODE tolerances, smaller x_min, and larger radial domains.
+v=1.0e-05: R_full(base)=5.64686408e-01, R_full(tight)=5.55832290e-01, R_full(long)=5.55832288e-01, tight/base-1=1.56797088e-02, long/tight-1=3.93217536e-09, status=ok
+v=7.0e-06: R_full(base)=6.96344407e-01, R_full(tight)=6.80696365e-01, R_full(long)=6.80696362e-01, tight/base-1=2.24716993e-02, long/tight-1=4.37101888e-09, status=ok
+v=5.0e-06: R_full(base)=7.82386188e-01, R_full(tight)=7.86139956e-01, R_full(long)=7.86139953e-01, tight/base-1=4.79784649e-03, long/tight-1=4.03612199e-09, status=ok
+v=3.0e-06: R_full(base)=6.12647414e-01, R_full(tight)=8.80912007e-01, R_full(long)=8.80912007e-01, tight/base-1=4.37877622e-01, long/tight-1=4.61029215e-10, status=unreliable
+v=2.0e-06: R_full(base)=2.74482478e-01, R_full(tight)=8.74369078e-01, R_full(long)=8.74369084e-01, tight/base-1=2.18551874e+00, long/tight-1=6.94872226e-09, status=unreliable
+v=1.5e-06: R_full(base)=1.22892958e-01, R_full(tight)=8.26577072e-01, R_full(long)=8.26577085e-01, tight/base-1=5.72599218e+00, long/tight-1=1.59877387e-08, status=unreliable
+v=1.2e-06: R_full(base)=6.23813736e-02, R_full(tight)=7.70926291e-01, R_full(long)=7.70926311e-01, tight/base-1=1.13582770e+01, long/tight-1=2.59429274e-08, status=unreliable
+v=1.0e-06: R_full(base)=3.53741300e-02, R_full(tight)=7.17572067e-01, R_full(long)=7.17572093e-01, tight/base-1=1.92852216e+01, long/tight-1=3.63350725e-08, status=unreliable
+
+Lowest velocity retained in the plotted curve: v_min = 5.0e-06
+Points below this are not displayed because the stronger solver variants no longer agree.
+
+Normalization checks
+--------------------
+Identical-scalar annihilation ceiling used in the figure:
+(sigma_ann v_rel)_unit = 4 pi / (M^2 v)
+and therefore S_unit(v) = pi / (uhat_im v).
+max R_full = 7.823861875250e-01 at v = 5.000000000000e-06
+max rate reconstruction mismatch = 2.715605518233e-13
+max relative change under tighter solver settings = 2.221923940548e-02
+unitarity tolerance = 1.0e-08
+
+Interpretation
+--------------
+This is a fixed-u benchmark, not a rematched scalar-model scan.
+The real contact interaction shifts the full-system resonance away from the ordinary Yukawa resonance.
+At the shifted full-system peak chosen from S_full(alpha, v_ref=1e-5), the contact-resummed rate rises toward the unitarity ceiling over the validated low-velocity range but is not shown below the convergence floor.
+The naive factorised result at the same alpha is non-resonant and remains much smaller.

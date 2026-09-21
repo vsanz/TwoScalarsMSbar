@@ -1,0 +1,68 @@
+Velocity-dependent unitarity diagnostics
+=======================================
+
+Original alpha_peak definition
+-----------------------------
+alpha_peak = 1.4342589336655795e-01
+It was defined in scripts/scans/scan_pheno_alpha_reu_imu_1d.py as the numerical maximum of the ordinary Yukawa Sommerfeld factor S(alpha,v) at v=1e-4.
+It is not a direct zero-energy resonance, not a threshold scattering-length solution, and not an extrapolated E->0 pole position.
+Full-precision benchmark values reused from benchmark.yaml: Re_u=5.3255288892447186e-07 GeV^-2, Im_u=-1.4729212111795881e-08 GeV^-2, uhat_re=5.3255288892447183e-01, uhat_im=1.4729212111795880e-02.
+
+Turnover diagnosis at the original alpha_peak
+--------------------------------------------
+v=1.0e-03: stable=True, relative_spread=3.874395e-05, baseline=1.826861e+03, larger_xmax=1.826861e+03, smaller_xmin=1.826932e+03, rk45=1.826861e+03
+v=1.0e-04: stable=True, relative_spread=2.995528e-04, baseline=1.787066e+05, larger_xmax=1.787066e+05, smaller_xmin=1.787601e+05, rk45=1.787066e+05
+v=1.0e-05: stable=True, relative_spread=8.277668e-03, baseline=1.763386e+07, larger_xmax=1.763386e+07, smaller_xmin=1.777983e+07, rk45=1.763386e+07
+v=1.0e-06: stable=False, relative_spread=2.225050e+02, baseline=6.081480e+06, larger_xmax=6.081473e+06, smaller_xmin=1.359240e+09, rk45=6.081491e+06
+v=1.0e-07: stable=False, relative_spread=inf, baseline=-8.876011e-01, larger_xmax=-8.876224e-01, smaller_xmin=-1.661400e+01, rk45=5.726586e+04
+v=1.0e-08: stable=False, relative_spread=inf, baseline=6.732347e+00, larger_xmax=6.732205e+00, smaller_xmin=-8.782549e+00, rk45=6.732479e+00
+
+The low-v behaviour is a combination of two effects. From v=1e-4 down to v=1e-6, the location of the ordinary Yukawa resonance drifts from alpha_peak=0.143425893... to about 0.143555893..., so evaluating S(v) at the original v=1e-4 peak does physically detune the system at lower velocity. However, below roughly v~2e-7 the current shooting solver is not numerically stable at fixed alpha: the result becomes strongly dependent on x_min and even on the integration method, and can turn unphysical with negative S. Therefore the dramatic collapse below that scale is numerical instability, not trustworthy physics. The final figures are restricted to the widest conservative converged interval, v>=1e-6.
+Conservative reliable velocity floor used for final figures: v_min = 1.0e-06
+
+Ordinary Yukawa resonance positions
+-----------------------------------
+v=1.0e-03: alpha_peak(S)=0.143847819292, Smax=1.83240999e+03
+v=1.0e-04: alpha_peak(S)=0.143425893367, Smax=1.78706591e+05
+v=1.0e-05: alpha_peak(S)=0.143433868675, Smax=1.78286451e+07
+v=1.0e-06: alpha_peak(S)=0.143554794601, Smax=1.75626589e+09
+Adopted zero-energy Yukawa resonance proxy for the universal figure: alpha_3,0^proxy = 0.143554794601 (taken from the lowest stable finite-v scan at v=1e-6).
+
+Fixed-u full-system resonance positions
+---------------------------------------
+The alpha scan keeps u fixed. This matches the existing repository setup, where alpha scans reuse the saved benchmark Re_u and Im_u rather than rematching u as alpha changes.
+v=1.0e-03: alpha_peak(S_full)=0.144419652626, alpha_min(|1+uG|^2)=0.144422004478, alpha_Re[1+uG]=0 proxy=0.144422004478, Re[1+uG] there=1.00613231e+00, min_denom=1.01824910e+00, Sfull_max=1.78961348e+03
+v=1.0e-04: alpha_peak(S_full)=0.143997041515, alpha_min(|1+uG|^2)=0.143999097070, alpha_Re[1+uG]=0 proxy=0.143999097070, Re[1+uG] there=6.59256962e-01, min_denom=6.78012647e-01, Sfull_max=1.68289815e+05
+v=1.0e-05: alpha_peak(S_full)=0.144003911885, alpha_min(|1+uG|^2)=0.144005930404, alpha_Re[1+uG]=0 proxy=0.144001485959, Re[1+uG] there=1.73296089e-02, min_denom=2.58047180e-02, Sfull_max=1.20441925e+07
+v=1.0e-06: alpha_peak(S_full)=0.144117134107, alpha_min(|1+uG|^2)=0.144118078552, alpha_Re[1+uG]=0 proxy=0.144116800774, Re[1+uG] there=-1.18945549e-06, min_denom=1.70667133e-03, Sfull_max=1.88963216e+08
+Adopted shifted full-system resonance proxy for the existing-benchmark figure: alpha_full,res^proxy = 0.144117134107 (from the v=1e-6 fixed-u S_full maximum).
+
+Unitarity and convergence checks: universal figure
+--------------------------------------------------
+max R_full = 8.802187786015e-01 at v = 1.000000000000e-06
+max R_naive = 8.234171549647e+00
+interval with R_naive > 1 = [1.000000e-06, 1.196245e-06]
+max rate reconstruction relative mismatch = 1.108002578576e-13
+max relative change under tighter settings: naive=5.375696525518e-03, full=5.368429814893e-03
+
+Unitarity and convergence checks: existing benchmark figure
+----------------------------------------------------------
+max R_full = 8.859453160979e-01 at v = 1.000000000000e-06
+max R_naive = 4.614775747563e-02
+interval with R_naive > 1 = none
+max rate reconstruction relative mismatch = 1.698641227676e-13
+max relative change under tighter settings: naive=5.381488361361e-03, full=5.480840657298e-03
+
+Recommendation
+--------------
+Use the universal-contact figure in the main text, because it isolates the unitarisation mechanism cleanly with uhat_re=0 and a low-v Yukawa resonance proxy.
+Use the fixed-u existing-benchmark figure in an appendix or benchmark discussion, because it is more model-specific and its physics mixes the unitarisation story with the resonance shift from nonzero Re_u.
+
+Outputs
+-------
+CSV = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/pheno_1d_scan/unitarity_velocity_curves.csv
+diagnostic text = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/outputs/pheno_1d_scan/unitarity_velocity_diagnostics.txt
+universal PDF = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/unitarity_velocity_universal.pdf
+universal PNG = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/unitarity_velocity_universal.png
+existing benchmark PDF = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/unitarity_velocity_existing_benchmark.pdf
+existing benchmark PNG = /Users/veronicasanz/Documents/GitHub/TwoScalarsMSbar/figures/paper/unitarity_velocity_existing_benchmark.png

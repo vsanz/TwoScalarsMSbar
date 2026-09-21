@@ -1,0 +1,26 @@
+Illustrative perturbative unitarity benchmark
+===============================================
+
+M = 1000.000000000000 GeV
+mphi = 10.000000000000 GeV
+alpha = 0.142862523706
+kappa = 1339.874404483256 GeV
+lambda_h = 6.000000000000
+lambda_m = 6.000000000000
+lambda_3 = 0.000000000000
+mu = 1000.000000000000 GeV
+uhat_re = 18.224413537812
+uhat_im = 0.351696034320
+
+v=1.0e-04: R_naive(base)=1.28765806e+00, R_full(base)=2.75352360e-03, R_naive(tight)=1.29022951e+00, R_full(tight)=2.75318321e-03, status=ok
+v=7.0e-05: R_naive(base)=1.34545885e+00, R_full(base)=1.93146520e-03, R_naive(tight)=1.35087826e+00, R_full(tight)=1.93115341e-03, status=ok
+v=5.0e-05: R_naive(base)=1.24960762e+00, R_full(base)=1.38111674e-03, R_naive(tight)=1.25854527e+00, R_full(tight)=1.38083206e-03, status=ok
+v=3.0e-05: R_naive(base)=9.33591749e-01, R_full(base)=8.29396433e-04, R_naive(tight)=9.47292671e-01, R_full(tight)=8.29152946e-04, status=ok
+v=2.0e-05: R_naive(base)=6.70114239e-01, R_full(base)=5.53145775e-04, R_naive(tight)=6.86051318e-01, R_full(tight)=5.52934922e-04, status=ok
+v=1.0e-05: R_naive(base)=3.44428955e-01, R_full(base)=2.76689845e-04, R_naive(tight)=3.61692051e-01, R_full(tight)=2.76534548e-04, status=unreliable
+
+max R_naive = 1.347419612443e+00 at v = 7.444964201234e-05
+max R_full = 2.997183577837e-02 at v = 3.000000000000e-01
+max S-matrix reconstruction mismatch = 6.821210263297e-13
+max sampled tight/base change in R_full = 3.811886668430e-04
+This benchmark is illustrative: it is chosen so that the naive factorised result crosses the s-wave unitarity line while the contact-resummed result remains below it.
